@@ -1079,10 +1079,9 @@
 
 .command code {
   flex: 1;
-  overflow-x: auto;
-  font-size: clamp(0.9375rem, 1.5vw, 1.25rem);
-  white-space: nowrap;
-  scrollbar-width: none;
+  min-width: 0;
+  font-size: clamp(0.9375rem, 1.25vw, 1.25rem);
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 1050px) {

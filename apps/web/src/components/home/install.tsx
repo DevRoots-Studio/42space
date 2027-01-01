@@ -27,7 +27,7 @@ export function Install() {
             <li key={command}>
               <p>{text}</p>
               <div className="command">
-                <code tabIndex={0}>{command}</code>
+                <code>{command}</code>
                 <CopyButton text={command} label={`Copy: ${command}`} />
               </div>
             </li>
