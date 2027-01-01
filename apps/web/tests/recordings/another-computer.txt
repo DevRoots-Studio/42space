@@ -1,0 +1,153 @@
+$ 42space status
+42space status
+machine    c3r1s2 (fedora 44, x86_64)
+goinfre    /goinfre/student/42space (5.8G free)
+manifest   out of date: run `42space sync`
+HOME       308.0K / 4.5G (0%)
+remote     none
+
+  jq               missing      binary       1.7.1
+  node             missing      archive      22.11.0
+  npm-globals      missing      npm-global   typescript
+  repos            missing      git-repos    myproject
+  vscode-extensions missing      vscode-ext   ms-python.python
+
+VS Code channels and profiles: 42space vscode
+[exit 0]
+
+$ 42space repos
+synced repos (1)
+  myproject  1 secret file    ✗ not cloned here
+             {goinfre}/myproject ← git@github.com:student/myproject.git
+
+run `42space sync` to clone missing repos and link their secrets
+[exit 0]
+
+$ 42space vscode
+VS Code extensions (1 managed)
+  ms-python.python  2026.18.0  default      Default  ✗ not installed (Default)
+[exit 0]
+
+$ 42space sync --dry-run
+plan
+  install      jq               not installed
+  install      node             not installed
+  install      npm-globals      not installed
+  install      repos            not installed
+  install      vscode-extensions not installed
+[exit 0]
+
+$ 42space sync
+  jq: not installed → installing
+  node: not installed → installing
+  npm-globals: not installed → installing
+  repos: not installed → installing
+  vscode-extensions: not installed → installing
+  ✓ jq               installed
+  ✓ node             installed
+  ✓ npm-globals      installed
+  ✓ repos            installed
+  ✓ vscode-extensions installed
+5 ok (7.0s)
+[exit 0]
+
+$ 42space status
+42space status
+machine    c3r1s2 (fedora 44, x86_64)
+goinfre    /goinfre/student/42space (5.5G free)
+manifest   up to date
+last sync  2027-01-01T03:03:12Z ok=5 failed=0 offline=0
+HOME       308.0K / 4.5G (0%)
+remote     none
+
+  jq               installed    binary       1.7.1
+  node             installed    archive      22.11.0
+  npm-globals      installed    npm-global   typescript
+  repos            installed    git-repos    myproject
+  vscode-extensions installed    vscode-ext   ms-python.python
+
+VS Code channels and profiles: 42space vscode
+[exit 0]
+
+$ 42space upgrade go
+error: not managed: go
+[exit 1]
+
+$ 42space env set EDITOR=nvim
+committed: 42space: env set EDITOR
+[exit 0]
+
+$ 42space env list
+EDITOR=nvim
+[exit 0]
+
+$ 42space env set BAD
+error: usage: 42space env set KEY=VALUE
+[exit 1]
+
+$ 42space env unset EDITOR
+committed: 42space: env unset EDITOR
+[exit 0]
+
+$ 42space path add ~/bin
+committed: 42space: path add ~/bin
+[exit 0]
+
+$ 42space path list
+~/bin
+[exit 0]
+
+$ 42space vscode repair
+VS Code extensions: nothing to repair
+[exit 0]
+
+$ 42space add vscode:ms-python.python --pre-release
+added vscode-extensions → /home/student/.config/42space/tools.d/vscode-extensions.toml
+committed: 42space: add vscode extension ms-python.python (pre-release)
+  vscode-extensions: recipe changed → installing
+  ✓ vscode-extensions installed
+5 ok (0.0s)
+[exit 0]
+
+$ 42space vscode
+VS Code extensions (1 managed)
+  ms-python.python  2026.18.0  pre-release  Default  ✓ installed
+[exit 0]
+
+$ 42space add python@3
+error: no built-in recipe for 'python' (known: go, node, nvim); pass --url to describe it
+[exit 1]
+
+$ 42space add
+usage: 42space add [-h] [--no-sync] [--url URL] [--binary] [--strip N]
+                   [--bin PATH] [--sha256 SHA256] [--prefer-system CONSTRAINT]
+                   [--pre-release] [--stable] [--profile NAME] [--secret PATH]
+                   TOOL
+error: the following arguments are required: TOOL
+run `42space add --help` for usage and examples
+[exit 2]
+
+$ 42space remove
+usage: 42space remove [-h] [--profile NAME] [--secret PATH] TOOL
+error: the following arguments are required: TOOL
+run `42space remove --help` for usage and examples
+[exit 2]
+
+$ 42space relocate
+usage: 42space relocate [-h] --class {cache,data} [--accept-loss] [--drop]
+                        path
+error: the following arguments are required: path, --class
+run `42space relocate --help` for usage and examples
+[exit 2]
+
+$ 42space rollback
+usage: 42space rollback [-h] TOOL
+error: the following arguments are required: TOOL
+run `42space rollback --help` for usage and examples
+[exit 2]
+
+$ 42space upgrade --dry-run
+usage: 42space <command> [options]
+error: unrecognized arguments: --dry-run
+run `42space --help` for usage and examples
+[exit 2]

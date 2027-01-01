@@ -1,0 +1,204 @@
+$ 42space clean browsers --dry-run
+browser caches (dry run)
+  Chrome        171.7M  closed
+         171.7M  ~/.cache/google-chrome
+  Firefox        61.0M  closed
+          61.0M  ~/.cache/mozilla/firefox
+
+would free 232.7M; run `42space clean browsers` to clear it
+[exit 0]
+
+$ 42space clean browsers
+browser caches
+  Chrome        171.7M  closed
+         171.7M  ~/.cache/google-chrome
+  Firefox        61.0M  closed
+          61.0M  ~/.cache/mozilla/firefox
+
+freed 232.7M
+[exit 0]
+
+$ 42space review --yes
+added npm-globals → /home/student/.config/42space/tools.d/npm-globals.toml
+committed: 42space: add npm package prettier
+syncing repo libft: git@github.com:student/libft.git → {goinfre}/libft
+  no secret files found (.env, *.pem, ...); add one with --secret <path>
+added repos → /home/student/.config/42space/tools.d/repos.toml
+committed: 42space: sync repo libft
+
+review: 2 accepted
+  npm-globals: recipe changed → installing
+  repos: recipe changed → installing
+  ✓ npm-globals      installed
+  ✓ repos            installed
+5 ok (1.3s)
+[exit 0]
+
+$ 42space repos
+synced repos (2)
+  libft      no secrets       ✓ in place
+             {goinfre}/libft ← git@github.com:student/libft.git
+  myproject  1 secret file    ✓ in place
+             {goinfre}/myproject ← git@github.com:student/myproject.git
+[exit 0]
+
+$ 42space remove node
+removed node (files stay until `42space gc`)
+committed: 42space: remove node
+error: npm-globals requires unknown tool 'node'
+[exit 1]
+
+$ 42space remove vscode:ms-python.python
+removed ms-python.python from vscode-extensions (installed files stay until reinstall)
+committed: 42space: remove vscode:ms-python.python
+error: npm-globals requires unknown tool 'node'
+[exit 1]
+
+$ 42space --help
+usage: 42space <command> [options]
+
+Portable development environment for 42 machines.
+A small, git-tracked description of your tools lives in HOME; the installs live in goinfre.
+
+Tools:
+  add       manage a new tool (node@22.11.0, npm:pkg, uv:pkg, vscode:ext, python@3.11, repo:path)
+  remove    stop managing a tool
+  upgrade   move tools to newer versions
+  rollback  return a tool to its previous version
+  status    show machine and tool state
+  vscode    list VS Code extensions, channels and profiles
+  repos     list synced git repos and their secret files
+
+This machine:
+  sync      install/restore everything on this machine
+  doctor    diagnose problems and conflicts
+  gc        delete unused versions and downloads
+  clean     clear caches programs rebuild (browsers)
+  quota     show what fills the HOME quota
+  relocate  move a cache directory to goinfre
+
+Learn what changed:
+  scan      look for untracked changes
+  review    decide what to do with detected changes
+  journal   show or clear recorded install commands
+  recipe    write and approve script recipes
+
+Environment:
+  env       manage environment variables
+  path      manage PATH entries
+
+Setup:
+  init      create the environment repo and goinfre layout
+  enable    init + install shell integration
+  disable   remove shell integration (data is kept)
+  shell     install/uninstall shell integration
+  migrate   migrate from 42space v1 and report legacy setup
+  remote    git remote for the environment repo
+  log       history of the environment repo
+
+Interactive:
+  tui       interactive console: run any command, see its output and the inbox
+
+options:
+  -h, --help  show this help message and exit
+  --version   show program's version number and exit
+
+examples:
+  42space add node@22.11.0                     install a tool on every machine
+  42space add vscode:ms-python.python --pre-release --profile Python
+  42space status                               what is managed and installed here
+  42space sync                                 restore everything on this machine
+
+Run `42space <command> --help` for a command's options and examples.
+[exit 0]
+
+$ 42space add --help
+usage: 42space add [-h] [--no-sync] [--url URL] [--binary] [--strip N]
+                   [--bin PATH] [--sha256 SHA256] [--prefer-system CONSTRAINT]
+                   [--pre-release] [--stable] [--profile NAME] [--secret PATH]
+                   TOOL
+
+Manage a new tool (node@22.11.0, npm:pkg, uv:pkg, vscode:ext, python@3.11, repo:path).
+
+positional arguments:
+  TOOL                  what to add (see the kinds below)
+
+options:
+  -h, --help            show this help message and exit
+  --no-sync             only record it; install on the next sync
+
+custom downloads (name@version --url ...):
+  --url URL             download url (archive or binary); the version in it
+                        becomes a template
+  --binary              the url is a single executable, not an archive
+  --strip N             leading archive path components to drop (default 1)
+  --bin PATH            executable inside the archive (repeatable; default:
+                        everything in bin/)
+  --sha256 SHA256       expected checksum (otherwise verified upstream or
+                        pinned on first use)
+  --prefer-system CONSTRAINT
+                        skip the install if the system has e.g. '>=22'
+
+VS Code extensions (vscode:<publisher.name>):
+  --pre-release         follow the extension's pre-release channel
+  --stable              switch the extension back to stable releases
+  --profile NAME        install into this VS Code profile (repeatable;
+                        'Default' is the default profile)
+
+git repos (repo:<path>):
+  --secret PATH         also sync this git-ignored file (repeatable; .env,
+                        *.pem, ... are found by themselves)
+
+kinds of tools:
+  name@version          built-in recipe (node, go, nvim, ...) or a custom one with --url
+  npm:<package>         global npm package
+  uv:<package>          Python CLI tool installed with uv
+  python@X.Y            Python interpreter installed with uv
+  vscode:<publisher.id> VS Code extension, kept in goinfre
+  repo:<path>           git repo in goinfre: its remote and secret files (cloned again elsewhere)
+
+examples:
+  42space add node@22.11.0
+  42space add npm:typescript
+  42space add uv:ruff
+  42space add mytool@1.2 --url https://example.com/mytool-1.2-linux.tar.gz --bin bin/mytool
+  42space add vscode:esbenp.prettier-vscode
+  42space add vscode:ms-python.python --pre-release           follow the pre-release channel
+  42space add vscode:ms-python.python --stable                back to stable releases
+  42space add vscode:ms-python.python --profile Python --profile Default
+  42space add repo:/goinfre/$USER/myproject                   + its .env and other secrets
+  42space add repo:/goinfre/$USER/myproject --secret config/local.json
+[exit 0]
+
+$ 42space add vscode:foo
+error: 'foo' is not an extension id; use publisher.name, e.g. vscode:esbenp.prettier-vscode
+[exit 1]
+
+$ 42space add repo:/tmp/none
+error: /tmp/none is not a git repository (no .git inside)
+[exit 1]
+
+$ 42space enable
+shell integration already installed
+[exit 0]
+
+$ 42space disable --help
+usage: 42space disable [-h]
+
+Remove shell integration (data is kept).
+
+options:
+  -h, --help  show this help message and exit
+[exit 0]
+
+$ 42space add uv:ruff
+added uv-tools → /home/student/.config/42space/tools.d/uv-tools.toml
+committed: 42space: add uv tool ruff
+error: npm-globals requires unknown tool 'node'
+[exit 1]
+
+$ 42space remove uv-tools
+removed uv-tools (files stay until `42space gc`)
+committed: 42space: remove uv-tools
+error: npm-globals requires unknown tool 'node'
+[exit 1]
