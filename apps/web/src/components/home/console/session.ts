@@ -407,9 +407,9 @@ export class Session {
       case "C":
         return this.execute(["clean", "browsers", "--dry-run"]);
       case "i":
-        return this.title === "Inbox" ? this.decide("ignore") : undefined;
+        return this.view === "inbox" ? this.decide("ignore") : undefined;
       case "d":
-        return this.title === "Inbox" ? this.decide("done") : this.open("Doctor");
+        return this.view === "inbox" ? this.decide("done") : this.open("Doctor");
       case "h":
         return this.open("Activity");
       case "v":

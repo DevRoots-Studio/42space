@@ -78,6 +78,13 @@ test("a typed command shows its output on any panel", (t) => {
   assert.match(session.machine.run(["env", "list"]).output, /^GREETING=hello there$/);
 });
 
+test("does not decide a finding that is out of sight", (t) => {
+  const session = open(t);
+  press(t, session, "v", "g", "i");
+  assert.equal(session.view, "output");
+  assert.equal(session.machine.findings.length, 2);
+});
+
 test("explains what it cannot run", (t) => {
   const session = open(t);
   for (const [line, message] of [
