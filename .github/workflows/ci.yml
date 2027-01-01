@@ -59,7 +59,7 @@ jobs:
           "$HOME/.local/bin/42space" --version
 
   web:
-    name: Website · types and build
+    name: Websites · types, tests and build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -69,6 +69,6 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @42space/web check-types
-      - run: pnpm --filter @42space/web test
-      - run: pnpm --filter @42space/web build
+      - run: pnpm --filter "!@42space/cli" -r check-types
+      - run: pnpm --filter "!@42space/cli" -r test
+      - run: pnpm --filter "!@42space/cli" -r build
