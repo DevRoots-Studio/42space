@@ -1,5 +1,9 @@
+import { Fragment } from "react";
 import { docsPage, site } from "@42space/ui/site.ts";
 import { CopyButton } from "@42space/ui/copyButton.tsx";
+
+/** Where a long address may break on a narrow screen. */
+const HOST = "https://github.com/";
 
 const STEPS = [
   [`git clone ${site.repo} ~/42space`, "Get the source"],
@@ -27,7 +31,19 @@ export function Install() {
             <li key={command}>
               <p>{text}</p>
               <div className="command">
-                <code>{command}</code>
+                <code>
+                  {command.split(HOST).map((part, index) => (
+                    <Fragment key={part}>
+                      {index > 0 && (
+                        <>
+                          {HOST}
+                          <wbr />
+                        </>
+                      )}
+                      {part}
+                    </Fragment>
+                  ))}
+                </code>
                 <CopyButton text={command} label={`Copy: ${command}`} />
               </div>
             </li>
