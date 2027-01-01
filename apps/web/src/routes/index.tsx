@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Builder } from "../components/home/builder.tsx";
-import { Console } from "../components/home/console.tsx";
+import { Console } from "../components/home/console/console.tsx";
 import { Engineering } from "../components/home/engineering.tsx";
 import { Hall } from "../components/home/hall.tsx";
 import { Install } from "../components/home/install.tsx";

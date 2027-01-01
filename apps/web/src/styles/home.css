@@ -353,149 +353,413 @@
   font-size: 1rem;
 }
 
-/* Console */
+/* Console: a working copy of the terminal one, drawn with real boxes and buttons */
 
 .console {
   background: #f3f5ff;
   color: var(--ink);
 }
 
-.views {
+.console button {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.tries {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 20px;
 }
 
-.views label {
-  position: relative;
-  cursor: pointer;
-}
-
-.views input {
-  position: absolute;
-  opacity: 0;
-}
-
-.views span {
-  display: block;
-  padding: 10px 20px;
+.console .tries button {
+  padding: 10px 18px;
   border-radius: 14px;
   background: #dfe4ff;
   font-weight: 600;
   transition: background-color 160ms ease;
 }
 
-.views label:hover span {
+.console .tries button:hover {
   background: #ccd4ff;
 }
 
-.views :checked + span {
-  background: var(--blue) !important;
+.console .tries .seat {
+  background: var(--blue);
   color: #ffffff;
 }
 
-.views :focus-visible + span,
+.console .tries .seat:hover {
+  background: #1526c4;
+}
+
+.tries button:focus-visible,
 .tui:focus-visible {
   outline: 3px solid var(--orange);
   outline-offset: 3px;
 }
 
 .tui {
-  container-type: inline-size;
-  overflow-x: auto;
+  --edge: #5f6fe0;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto auto / 21ch minmax(0, 1fr);
+  gap: 18px 12px;
+  height: 660px;
+  padding: 20px;
+  overflow: hidden;
+  border-radius: 28px;
   background: var(--screen);
   color: var(--screen-text);
-  border-radius: 28px;
+  font: 0.9375rem / 1.5 var(--mono);
+  font-variant-ligatures: none;
 }
 
-/* 92 columns fill the box, and scroll once they would be too small to read. */
-.tui pre {
-  width: max-content;
-  min-width: 100%;
-  padding: 26px 28px;
-  font-size: max(13px, calc((100cqw - 56px) / 92 / 0.6));
-  line-height: 1.2;
+.tui button {
+  color: inherit;
+  font: inherit;
+  text-align: left;
 }
 
-.tui-row {
-  display: block;
-  height: 1.2em;
+.tui button:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 0;
 }
 
-/* Frames are drawn instead of typed, so the lines meet at every size. */
-.tui .frame {
-  --stroke: 1.5px;
-  display: inline-block;
-  height: 1.2em;
-  background: no-repeat linear-gradient(var(--frame) 0 0) 50% / 100% var(--stroke);
-  color: transparent;
-  overflow: hidden;
-  vertical-align: top;
+.tui .bar {
+  display: flex;
+  justify-content: space-between;
+  grid-column: 1 / -1;
+  padding: 3px 1ch;
+  border-radius: 10px 10px 0 0;
+  background: var(--sky);
+  color: var(--ink);
 }
 
-/* The marker comes from another font, with its own width. */
-.tui .cell {
-  display: inline-block;
-  width: 1ch;
+.tui :is(.panels, .output, .status) {
+  position: relative;
+  border: 1.5px solid var(--edge);
 }
 
-.tui .border {
-  --frame: #5f6fe0;
+.tui .legend {
+  position: absolute;
+  z-index: 1;
+  top: -0.8em;
+  left: 1ch;
+  padding: 0 1ch;
+  background: var(--screen);
+  color: #aab6ff;
 }
 
-.tui .focus {
-  --frame: #c3cdff;
+.tui .panels {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 0;
 }
 
-.tui .v {
-  background-size: var(--stroke) 100%;
+.tui .panels button {
+  padding: 4px 1ch 4px 3ch;
+  white-space: nowrap;
 }
 
-.tui :is(.tl, .tr, .bl, .br) {
-  background-image: linear-gradient(var(--frame) 0 0), linear-gradient(var(--frame) 0 0);
-  background-size:
-    50% var(--stroke),
-    var(--stroke) 50%;
+.tui .panels button:hover,
+.tui .rows button:hover {
+  background: #1c2460;
 }
 
-.tui .tl {
-  background-position: 100% 50%, 50% 100%;
+.tui .panels button[aria-current],
+.tui .rows button[aria-current] {
+  background: var(--screen-text);
+  color: var(--ink);
 }
 
-.tui .tr {
-  background-position: 0 50%, 50% 100%;
+.tui .panels button[aria-current]::before {
+  position: absolute;
+  margin-left: -2ch;
+  content: "▸";
 }
 
-.tui .bl {
-  background-position: 100% 50%, 50% 0;
+.tui .output {
+  min-width: 0;
+  border-color: var(--screen-text);
 }
 
-.tui .br {
-  background-position: 0 50%, 50% 0;
+.tui .output .legend {
+  background: var(--yellow);
+  color: var(--ink);
 }
 
-.tui .title {
-  color: var(--screen-yours);
+.tui .body {
+  height: 100%;
+  padding: 16px 1.5ch 12px;
+  overflow: auto;
+  scrollbar-color: var(--edge) transparent;
+}
+
+.tui .body[aria-busy="true"] {
+  opacity: 0.55;
+}
+
+/* Long lines wrap with an indent, as they do in the terminal. */
+.tui .line {
+  padding-left: 4ch;
+  overflow-wrap: anywhere;
+  text-indent: -4ch;
+  white-space: pre-wrap;
+}
+
+.tui .head {
+  padding: 1px 0;
+  background: var(--sky);
+  color: var(--ink);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .tui .ok {
   color: var(--screen-ok);
 }
 
-.tui .bar {
-  background: #c3cdff;
-  color: #0a0f3d;
+.tui .warn {
+  color: var(--yellow);
 }
 
-.tui .selected {
-  background: var(--screen-yours);
-  color: #0a0f3d;
+.tui .error {
+  color: #ff9d8a;
 }
 
-.console figcaption {
+.tui .muted {
+  color: var(--screen-dim);
+}
+
+.tui .quoted {
+  text-decoration: underline;
+  text-decoration-color: var(--edge);
+  text-indent: 0;
+  text-underline-offset: 3px;
+}
+
+.tui .quoted:hover {
+  text-decoration-color: currentColor;
+}
+
+.tui .rows button {
+  display: block;
+  position: relative;
+  width: 100%;
+  padding: 4px 1ch 4px 3ch;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.tui .rows button[aria-current]::before {
+  position: absolute;
+  left: 1ch;
+  content: "›";
+}
+
+.tui .rows button span {
+  display: block;
+}
+
+.tui .rows .sub {
+  color: var(--screen-dim);
+}
+
+.tui .rows [aria-current] .sub {
+  color: var(--ink-soft);
+}
+
+.tui .rows.items button {
+  display: grid;
+  grid-template-columns: minmax(0, 28ch) minmax(0, 1fr);
+  gap: 1ch;
+}
+
+.tui .item {
+  margin-top: 1.5em;
+}
+
+.tui .acts {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  margin: 1em 0;
+}
+
+.tui .acts button {
+  padding: 4px 1ch;
+}
+
+.tui .acts button:hover {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.tui dl {
+  margin: 1em 0;
+}
+
+.tui dl div {
+  display: grid;
+  grid-template-columns: 12ch minmax(0, 1fr);
+}
+
+.tui dt {
+  color: var(--yellow);
+  white-space: pre;
+}
+
+.tui .status {
+  grid-column: 1 / -1;
+  padding: 12px 1.5ch 9px;
+}
+
+.tui .status p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tui .status .hint {
+  display: block;
+  width: 100%;
+  color: var(--screen-dim);
+}
+
+.tui .status label {
+  display: flex;
+  margin: -1px 0;
+  padding: 1px 0;
+  background: var(--sky);
+  color: var(--ink);
+}
+
+.tui .status input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.tui .keys {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 8px 16px;
+  min-height: 30px;
+}
+
+.tui .keys kbd {
+  display: inline-block;
+  padding: 2px 1ch;
+  border: 0;
+  border-radius: 0;
+  background: var(--yellow);
+  color: var(--ink);
+  font: inherit;
+}
+
+.tui .keys button:hover kbd {
+  background: #ffffff;
+}
+
+.tui .closed {
+  grid-column: 1 / -1;
+}
+
+.tui .closed button {
+  text-decoration: underline;
+  text-decoration-color: var(--edge);
+  text-underline-offset: 3px;
+}
+
+.tui .closed .muted {
+  margin-top: 1.5em;
+}
+
+.console .caption {
+  max-width: 70ch;
   margin-top: 18px;
   color: var(--ink-soft);
+}
+
+.console .caption button {
+  color: var(--link);
+  text-decoration: underline;
+}
+
+@media (max-width: 820px) {
+  .tui {
+    grid-template: auto auto minmax(0, 1fr) auto auto / minmax(0, 1fr);
+    gap: 16px;
+    height: 680px;
+    padding: 14px;
+    border-radius: 20px;
+    font-size: 0.875rem;
+  }
+
+  .tui .panels {
+    flex-direction: row;
+    padding: 0;
+    border-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tui .panels .legend {
+    display: none;
+  }
+
+  .tui .panels button,
+  .tui .panels button[aria-current] {
+    padding: 9px 1.5ch;
+  }
+
+  .tui .panels button[aria-current]::before {
+    content: none;
+  }
+
+  /* Tables scroll sideways here. Wrapped, their columns would fall apart. */
+  .tui .line.columns {
+    padding-left: 0;
+    text-indent: 0;
+    white-space: pre;
+  }
+
+  .tui .rows button {
+    padding-block: 9px;
+  }
+
+  .tui .rows.items button {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .tui .acts button {
+    padding-block: 9px;
+  }
+
+  .tui .status p {
+    white-space: normal;
+  }
+
+  /* Smaller text here makes iOS zoom the whole page in. */
+  .tui .status input {
+    font-size: 1rem;
+  }
+
+  .tui .keys {
+    gap: 4px 14px;
+  }
+
+  .tui .keys button {
+    padding-block: 7px;
+  }
 }
 
 /* Projects and secrets */
