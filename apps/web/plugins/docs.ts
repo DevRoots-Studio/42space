@@ -156,7 +156,7 @@ async function createMarkdown(base: string): Promise<MarkdownIt> {
   md.renderer.rules.link_open = (tokens, index, options, env, self) => {
     const token = tokens[index];
     const href = String(token.attrGet("href"));
-    if (!/^[a-z]+:/i.test(href)) token.attrSet("href", resolveLink(href, (env as Env).file, base, anchorsOf));
+    if (!/^([a-z]+:|\/)/i.test(href)) token.attrSet("href", resolveLink(href, (env as Env).file, base, anchorsOf));
     return link ? link(tokens, index, options, env, self) : self.renderToken(tokens, index, options);
   };
 

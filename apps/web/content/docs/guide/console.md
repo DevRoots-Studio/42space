@@ -13,6 +13,9 @@ see what is going on without guessing:
 42space tui
 ```
 
+You can [try a copy of it on the home page](/#console) first. It runs on a
+pretend computer and installs nothing.
+
 The left column lists the panels. The right side shows the selected one.
 
 | Panel | What it shows |
