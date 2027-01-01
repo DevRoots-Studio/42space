@@ -7,6 +7,17 @@ version may change behaviour; such changes are called out below.
 
 ## [Unreleased]
 
+### Changed
+
+- New website at [42space.siglag.com](https://42space.siglag.com): a 3D cluster
+  you can walk your setup through, a new logo, and a working copy of the console
+  to try before installing anything.
+- The documentation has a new design and a faster search, and moved to
+  [docs.42space.siglag.com](https://docs.42space.siglag.com). Old links redirect.
+- The repository moved to
+  [DevRoots-Studio/42space](https://github.com/DevRoots-Studio/42space). Existing
+  clones keep updating: GitHub redirects the old address.
+
 ### Added
 
 - TUI panels are bordered and keys show as tags. Tools, Repos and VS Code open
@@ -44,7 +55,7 @@ version may change behaviour; such changes are called out below.
   keep its output and exit code, see the status, doctor, repos, VS Code,
   journal, storage and remote panels, decide the inbox findings (apply, mark
   done, ignore), and review everything run in the session. Commands that change
-  this machine ask for `y` first. See the [console guide](https://42space.vercel.app/docs/guide/console).
+  this machine ask for `y` first. See the [console guide](https://docs.42space.siglag.com/guide/console).
 
 ### Fixed
 
@@ -84,7 +95,7 @@ version may change behaviour; such changes are called out below.
   `doctor` checks the VS Code CLI and the profiles the manifest uses.
 - Help grouped by task with examples, and suggestions for mistyped commands.
 - `review` summarises your decisions and asks again on unknown answers.
-- Documentation site at [42space.vercel.app](https://42space.vercel.app).
+- Documentation site at [docs.42space.siglag.com](https://docs.42space.siglag.com).
 
 ### Fixed
 
@@ -156,11 +167,11 @@ version may change behaviour; such changes are called out below.
 
 - First version: npm and pnpm relocation to goinfre and shell PATH setup.
 
-[Unreleased]: https://github.com/siglag/42space/compare/v0.7.0...HEAD
-[0.7.0]: https://github.com/siglag/42space/compare/v0.6.0...v0.7.0
-[0.6.0]: https://github.com/siglag/42space/releases/tag/v0.6.0
-[0.5.0]: https://github.com/siglag/42space/commits/29bcb6f
-[0.4.0]: https://github.com/siglag/42space/commits/9e20550
-[0.3.0]: https://github.com/siglag/42space/commits/d29fa32
-[0.2.0]: https://github.com/siglag/42space/commits/f9ab022
-[0.1.0]: https://github.com/siglag/42space/commits/a151934
+[Unreleased]: https://github.com/DevRoots-Studio/42space/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/DevRoots-Studio/42space/compare/v0.6.0...v0.7.0
+[0.6.0]: https://github.com/DevRoots-Studio/42space/releases/tag/v0.6.0
+[0.5.0]: https://github.com/DevRoots-Studio/42space/commits/29bcb6f
+[0.4.0]: https://github.com/DevRoots-Studio/42space/commits/9e20550
+[0.3.0]: https://github.com/DevRoots-Studio/42space/commits/d29fa32
+[0.2.0]: https://github.com/DevRoots-Studio/42space/commits/f9ab022
+[0.1.0]: https://github.com/DevRoots-Studio/42space/commits/a151934

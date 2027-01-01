@@ -1,0 +1,30 @@
+/* The dark theme: the system decides, until the reader does. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #080b2b;
+  --panel: #11164a;
+  --ink: #eef1ff;
+  --ink-soft: #a7aede;
+  --line: #2a3172;
+  --link: #a3b4ff;
+  --tint: #1a2163;
+  --caution: #3a2f1c;
+  --code-title: #ffab74;
+  --screen: #050720;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --page: #080b2b;
+    --panel: #11164a;
+    --ink: #eef1ff;
+    --ink-soft: #a7aede;
+    --line: #2a3172;
+    --link: #a3b4ff;
+    --tint: #1a2163;
+    --caution: #3a2f1c;
+    --code-title: #ffab74;
+    --screen: #050720;
+  }
+}

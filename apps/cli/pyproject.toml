@@ -17,10 +17,10 @@ dependencies = []
 42space = "space42.cli:main"
 
 [project.urls]
-Documentation = "https://42space.vercel.app"
-Source = "https://github.com/siglag/42space"
-Issues = "https://github.com/siglag/42space/issues"
-Changelog = "https://github.com/siglag/42space/blob/main/CHANGELOG.md"
+Documentation = "https://docs.42space.siglag.com"
+Source = "https://github.com/DevRoots-Studio/42space"
+Issues = "https://github.com/DevRoots-Studio/42space/issues"
+Changelog = "https://github.com/DevRoots-Studio/42space/blob/main/CHANGELOG.md"
 
 [tool.setuptools.dynamic]
 version = { attr = "space42.__version__" }

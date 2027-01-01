@@ -58,18 +58,17 @@ jobs:
           sh ../../install.sh
           "$HOME/.local/bin/42space" --version
 
-  docs:
-    name: Docs · types and build
+  web:
+    name: Websites · types, tests and build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0 # last-updated dates come from git history
       - uses: pnpm/action-setup@v6 # version from packageManager in package.json
       - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @42space/docs check-types
-      - run: pnpm --filter @42space/docs build
+      - run: pnpm --filter "!@42space/cli" -r check-types
+      - run: pnpm --filter "!@42space/cli" -r test
+      - run: pnpm --filter "!@42space/cli" -r build

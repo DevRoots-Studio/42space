@@ -1,8 +1,7 @@
 {
-  "extends": "@docusaurus/tsconfig",
+  "extends": "../../tsconfig.base.json",
   "compilerOptions": {
-    "baseUrl": ".",
-    "strict": true
+    "types": ["vite/client", "node"]
   },
-  "exclude": [".docusaurus", "build"]
+  "include": ["src", "plugins", "vite.config.ts"]
 }

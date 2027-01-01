@@ -1,32 +1,33 @@
-# 42space docs
+# 42space documentation
 
-The documentation site, built with [Docusaurus](https://docusaurus.io/) and
-deployed to [42space.vercel.app](https://42space.vercel.app). It is part of the
-repository's pnpm workspace, so run pnpm from the repository root:
+The site at [docs.42space.siglag.com](https://docs.42space.siglag.com), built with
+[TanStack Start](https://tanstack.com/start) and prerendered to a folder of static files.
 
 ```bash
-pnpm install
-pnpm dev                                   # http://localhost:3000, reloads on save
-pnpm --filter @42space/docs build          # static site in apps/docs/build (fails on broken links)
-pnpm --filter @42space/docs check-types
+pnpm install                          # once, from the repository root
+pnpm --filter @42space/docs dev       # http://localhost:3001, reloading on save
+pnpm --filter @42space/docs build     # static site in apps/docs/dist/client
 ```
 
-Docs live in `docs/guide/` and `docs/reference/`; each folder is one sidebar,
-ordered by `sidebar_position`. The landing page is `src/pages/index.tsx`.
-
-> **On a 42 machine:** `node_modules` would take about 1 GB of your HOME quota.
-> `export pnpm_config_enable_global_virtual_store=true` before `pnpm install`
-> keeps the packages in pnpm's store in goinfre and leaves only links here.
-
-## Deploying on Vercel
-
-| Setting | Value |
+| Path | What lives there |
 |---|---|
-| Root Directory | `apps/docs` |
-| Framework Preset | Docusaurus (v2+) |
-| Install / Build / Output | defaults (Vercel installs from the workspace root with pnpm) |
-| Environment variable | `ENABLE_EXPERIMENTAL_COREPACK=1`, so Vercel uses the pnpm version pinned in the root `package.json` |
+| `content/` | the pages, in Markdown |
+| `plugins/docs.ts` | compiles the Markdown, the sidebar and the search index during the build |
+| `src/components/` | the layout, menu and search |
+| `src/styles/` | the layout and the dark theme |
+| `../../packages/ui/` | what it shares with the website: logo, colours, footer, addresses |
 
-Every push to `main` deploys production; pull requests get preview URLs.
-`vercel.json` holds redirects (`/github`). Vercel Analytics is enabled through
-`@docusaurus/plugin-vercel-analytics` and only reports on Vercel.
+## Writing documentation
+
+Add a Markdown file to `content/guide` or `content/reference`. It needs a
+`sidebar_position`, a `description` and a `# Title`. Link to other pages by file
+(`[repos](./repos.md)`): the build fails on a link to a page or heading that doesn't exist.
+
+- `:::tip`, `:::note` and `:::caution`, closed by `:::`, make a callout.
+- ````toml title="config.toml"``` puts a file name above a code block.
+- `![caption](./figure.svg)` places an SVG in the page, where it follows the theme.
+
+## Deploying to Vercel
+
+Set the project's Root Directory to `apps/docs`; `vercel.json` holds the rest.
+Links from before the move (`/docs/guide/…`) redirect to the new ones.

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" font-family="inherit" font-size="14" fill="currentColor">
+  <g class="fig-yours">
+    <rect x="1" y="1" width="270" height="268" rx="14" fill="none" stroke="currentColor" stroke-width="2"/>
+    <text x="22" y="34" font-weight="650" font-size="16">HOME, follows you</text>
+  </g>
+  <g class="fig-machine">
+    <rect x="409" y="1" width="310" height="268" rx="14" fill="none" stroke="currentColor" stroke-width="2"/>
+    <text x="430" y="34" font-weight="650" font-size="16">/goinfre/$USER, this machine</text>
+  </g>
+  <g class="fig-code" font-size="13">
+    <text x="22" y="82">~/.config/42space/</text>
+    <text x="22" y="104">tools.d, env.toml, 42space.lock</text>
+    <text x="22" y="222">~/.local/state/42space/secrets/</text>
+    <text x="430" y="82">42space/tools/, 42space/bin/</text>
+    <text x="430" y="152">your projects</text>
+    <text x="430" y="222">.env in each project</text>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M271 77h128m-9-7 9 7-9 7"/>
+    <path d="M271 100c50 0 50 47 90 47h38m-9-7 9 7-9 7"/>
+    <path d="M271 217h128m-9-7 9 7-9 7"/>
+  </g>
+  <g text-anchor="middle" font-size="13">
+    <text x="335" y="66">installs</text>
+    <text x="352" y="170">clones</text>
+    <text x="335" y="240">links</text>
+  </g>
+</svg>

@@ -11,7 +11,7 @@ in your clone.
 ## Reporting a vulnerability
 
 Please **do not open a public issue**. Report it privately through
-[GitHub's private vulnerability reporting](https://github.com/siglag/42space/security/advisories/new)
+[GitHub's private vulnerability reporting](https://github.com/DevRoots-Studio/42space/security/advisories/new)
 with:
 
 - what an attacker can do, and what they need first (another user on the same

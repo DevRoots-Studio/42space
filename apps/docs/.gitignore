@@ -1,6 +1,4 @@
-node_modules
-build/
-.docusaurus/
-.cache-loader/
-.vercel/
-pnpm-debug.log*
+node_modules/
+dist/
+.tanstack/
+.output/

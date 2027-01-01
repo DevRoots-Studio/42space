@@ -1,0 +1,347 @@
+$ 42space init
+initialized /home/student/.config/42space
+machine root: /goinfre/student/42space
+[exit 0]
+
+$ 42space add node@22.11.0
+downloading https://nodejs.org/dist/v22.11.0/node-v22.11.0-linux-x64.tar.xz
+sha256 verified against upstream checksums: 83bf07dd343002a2…
+added node → /home/student/.config/42space/tools.d/node.toml
+committed: 42space: add node 22.11.0
+  node: not installed → installing
+  ✓ node             installed
+1 ok (5.8s)
+[exit 0]
+
+$ 42space add npm:typescript
+added npm-globals → /home/student/.config/42space/tools.d/npm-globals.toml
+committed: 42space: add npm package typescript
+  npm-globals: not installed → installing
+  ✓ npm-globals      installed
+2 ok (5.5s)
+[exit 0]
+
+$ 42space add jq@1.7.1 --binary --bin jq --url https://github.com/jqlang/jq/releases/download/jq-1.7.1/jq-linux-amd64
+downloading https://github.com/jqlang/jq/releases/download/jq-1.7.1/jq-linux-amd64
+sha256 pinned on first use: 5942c9b0934e510e… (no upstream checksum list)
+added jq → /home/student/.config/42space/tools.d/jq.toml
+committed: 42space: add jq 1.7.1
+  jq: not installed → installing
+  ✓ jq               installed
+3 ok (0.0s)
+[exit 0]
+
+$ 42space add repo:/goinfre/student/myproject
+syncing repo myproject: git@github.com:student/myproject.git → {goinfre}/myproject
+  secret files: .env
+  kept in /home/student/.local/state/42space/secrets/myproject (HOME, mode 600), never in git; linked into the repo
+added repos → /home/student/.config/42space/tools.d/repos.toml
+committed: 42space: sync repo myproject
+  repos: not installed → installing
+  ✓ repos            installed
+4 ok (0.0s)
+[exit 0]
+
+$ 42space add vscode:ms-python.python
+added vscode-extensions → /home/student/.config/42space/tools.d/vscode-extensions.toml
+committed: 42space: add vscode extension ms-python.python
+  vscode-extensions: not installed → installing
+  ✓ vscode-extensions installed
+5 ok (0.0s)
+[exit 0]
+
+$ 42space add vscode:esbenp.prettier-vscode --pre-release
+added vscode-extensions → /home/student/.config/42space/tools.d/vscode-extensions.toml
+committed: 42space: add vscode extension esbenp.prettier-vscode (pre-release)
+  vscode-extensions: recipe changed → installing
+  ✓ vscode-extensions installed
+5 ok (0.0s)
+[exit 0]
+
+$ 42space remote status
+repo         /home/student/.config/42space
+remote       none (42space remote set <git-url>)
+auto-commit  on
+auto-push    off
+
+everything is committed
+[exit 0]
+
+$ 42space remote set git@github.com:student/42space-env.git
+remote set git@github.com:student/42space-env.git (run `42space remote push`)
+[exit 0]
+
+$ 42space remote status
+repo         /home/student/.config/42space
+remote       git@github.com:student/42space-env.git
+auto-commit  on
+auto-push    off
+
+9 commit(s) not pushed
+  ↑ 00cd151 42space: lock package versions
+  ↑ d090c2c 42space: add vscode extension esbenp.prettier-vscode (pre-release)
+  ↑ 29ae46b 42space: lock package versions
+  ↑ 9e746a8 42space: add vscode extension ms-python.python
+  ↑ dff3085 42space: sync repo myproject
+  ↑ 8c9a8e2 42space: add jq 1.7.1
+  ↑ db91dba 42space: lock package versions
+  ↑ 85f99c8 42space: add npm package typescript
+  ↑ 93d5b6a 42space: add node 22.11.0
+
+hint: send them with `42space remote push`
+[exit 0]
+
+$ 42space remote push
+pushed
+[exit 0]
+
+$ 42space remote status
+repo         /home/student/.config/42space
+remote       git@github.com:student/42space-env.git
+auto-commit  on
+auto-push    off
+
+everything is committed and pushed
+[exit 0]
+
+$ 42space status
+42space status
+machine    c2r4s5 (fedora 44, x86_64)
+goinfre    /goinfre/student/42space (5.5G free)
+manifest   up to date
+last sync  2027-01-01T02:59:29Z ok=5 failed=0 offline=0
+HOME       324.0K / 4.5G (0%)
+remote     git@github.com:student/42space-env.git
+
+  jq               installed    binary       1.7.1
+  node             installed    archive      22.11.0
+  npm-globals      installed    npm-global   typescript
+  repos            installed    git-repos    myproject
+  vscode-extensions installed    vscode-ext   esbenp.prettier-vscode, ms-python.python
+
+VS Code channels and profiles: 42space vscode
+[exit 0]
+
+$ 42space repos
+synced repos (1)
+  myproject  1 secret file    ✓ in place
+             {goinfre}/myproject ← git@github.com:student/myproject.git
+[exit 0]
+
+$ 42space vscode
+VS Code extensions (2 managed)
+  esbenp.prettier-vscode  12.1.0     pre-release  Default  ✓ installed
+  ms-python.python        2026.18.0  default      Default  ✓ installed
+[exit 0]
+
+$ 42space vscode profiles
+VS Code profiles
+  Default             2 managed extensions
+  no named profiles found in ~/.config/Code (or VSCodium); create one in VS Code first
+[exit 0]
+
+$ 42space vscode repair
+VS Code extensions: nothing to repair
+[exit 0]
+
+$ 42space vscode repair --dry-run
+VS Code extensions: nothing to repair
+[exit 0]
+
+$ 42space journal
+journal is empty (install-like commands appear here once the shell hook sees them)
+[exit 0]
+
+$ 42space log
+  00cd151  2 seconds ago  42space: lock package versions
+  d090c2c  2 seconds ago  42space: add vscode extension esbenp.prettier-vscode (pre-release)
+  29ae46b  2 seconds ago  42space: lock package versions
+  9e746a8  2 seconds ago  42space: add vscode extension ms-python.python
+  dff3085  2 seconds ago  42space: sync repo myproject
+  8c9a8e2  2 seconds ago  42space: add jq 1.7.1
+  db91dba  3 seconds ago  42space: lock package versions
+  85f99c8  9 seconds ago  42space: add npm package typescript
+  93d5b6a 15 seconds ago  42space: add node 22.11.0
+[exit 0]
+
+$ 42space sync
+5 ok (0.0s)
+[exit 0]
+
+$ 42space sync -v
+  ✓ jq               up to date
+  ✓ node             up to date
+  ✓ npm-globals      up to date
+  ✓ repos            up to date
+  ✓ vscode-extensions up to date
+5 ok (0.0s)
+[exit 0]
+
+$ 42space sync --dry-run
+plan
+  skip         jq               up to date
+  skip         node             up to date
+  skip         npm-globals      up to date
+  skip         repos            up to date
+  skip         vscode-extensions up to date
+[exit 0]
+
+$ 42space clean browsers --dry-run
+no browser caches found
+[exit 0]
+
+$ 42space clean browsers
+no browser caches found
+[exit 0]
+
+$ 42space clean caches
+usage: 42space clean [-h] [--dry-run] {browsers}
+error: unknown choice 'caches' (choose from browsers)
+run `42space clean --help` for usage and examples
+[exit 2]
+
+$ 42space add node
+error: a version is required: 42space add node@<version>
+[exit 1]
+
+$ 42space add foo@1.0
+error: no built-in recipe for 'foo' (known: go, node, nvim); pass --url to describe it
+[exit 1]
+
+$ 42space upgrade node
+downloading https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-x64.tar.xz
+sha256 verified against upstream checksums: d97f6cf3dcda8aac…
+  node             22.11.0 → 22.24.0
+committed: 42space: upgrade node 22.11.0 → 22.24.0
+  node: recipe changed → installing
+  ✓ node             installed
+5 ok (3.6s)
+[exit 0]
+
+$ 42space rollback node
+rolled back node 22.24.0 → 22.11.0
+committed: 42space: rollback node to 22.11.0
+  node: recipe changed → installing
+  ✓ node             installed
+5 ok (3.2s)
+[exit 0]
+
+$ 42space upgrade node
+downloading https://nodejs.org/dist/v22.24.0/node-v22.24.0-linux-x64.tar.xz
+sha256 verified against upstream checksums: d97f6cf3dcda8aac…
+  node             22.11.0 → 22.24.0
+committed: 42space: upgrade node 22.11.0 → 22.24.0
+  node: recipe changed → installing
+  ✓ node             installed
+5 ok (4.0s)
+[exit 0]
+
+$ 42space rollback typescript
+error: typescript is not managed
+[exit 1]
+
+$ 42space rollback jq
+error: no previous version recorded for jq
+[exit 1]
+
+$ 42space upgrade npm-globals
+  npm-globals      unpinned packages will move to their newest versions
+committed: 42space: upgrade npm-globals to latest
+  npm-globals: not installed → installing
+  ✓ npm-globals      installed
+5 ok (0.9s)
+[exit 0]
+
+$ 42space rollback npm-globals
+error: rollback works for downloaded tools; package sets and scripts are versioned in the env repo's git history
+[exit 1]
+
+$ 42space upgrade jq
+  jq               no known release feed for jq; pass --to <version>
+[exit 0]
+
+$ 42space upgrade
+  node             already at 22.24.0
+  npm-globals      unpinned packages will move to their newest versions
+  vscode-extensions unpinned packages will move to their newest versions
+committed: 42space: upgrade npm-globals to latest, vscode-extensions to latest
+  npm-globals: not installed → installing
+  vscode-extensions: not installed → installing
+  ✓ npm-globals      installed
+  ✓ vscode-extensions installed
+5 ok (0.9s)
+[exit 0]
+
+$ 42space add uv:ruff
+added uv-tools → /home/student/.config/42space/tools.d/uv-tools.toml
+committed: 42space: add uv tool ruff
+  uv-tools: not installed → installing
+  ✓ uv-tools         installed
+6 ok (2.5s)
+[exit 0]
+
+$ 42space add python@3.12
+added python → /home/student/.config/42space/tools.d/python.toml
+committed: 42space: add python 3.12
+  python: not installed → installing
+  ✓ python           installed
+7 ok (1.3s)
+[exit 0]
+
+$ 42space add go@1.24.0
+downloading https://go.dev/dl/go1.24.0.linux-amd64.tar.gz
+sha256 pinned on first use: dea9ca38a0b852a7… (no upstream checksum list)
+added go → /home/student/.config/42space/tools.d/go.toml
+committed: 42space: add go 1.24.0
+  go: not installed → installing
+  ✓ go               installed
+8 ok (2.8s)
+[exit 0]
+
+$ 42space add npm:typescript
+typescript is already in npm-globals
+added npm-globals → /home/student/.config/42space/tools.d/npm-globals.toml
+8 ok (0.0s)
+[exit 0]
+
+$ 42space remove npm:typescript
+removed typescript from npm-globals (installed files stay until reinstall)
+committed: 42space: remove npm:typescript
+[exit 0]
+
+$ 42space remove jq
+removed jq (files stay until `42space gc`)
+committed: 42space: remove jq
+[exit 0]
+
+$ 42space remove nope
+error: nope is not managed (see `42space status`)
+[exit 1]
+
+$ 42space remove repo:myproject
+stopped syncing repo myproject (the clone stays where it is)
+  saved copies stay in /home/student/.local/state/42space/secrets/myproject; delete them when no longer needed
+committed: 42space: stop syncing repo myproject
+[exit 0]
+
+$ 42space repos
+no repos synced yet
+  42space add repo:<path>          sync a git repo in goinfre (remote + secret files)
+  42space scan && 42space review   find the repos in goinfre
+[exit 0]
+
+$ 42space env list
+no managed variables yet: 42space env set KEY=VALUE
+[exit 0]
+
+$ 42space env set EDITOR=nvim
+committed: 42space: env set EDITOR
+[exit 0]
+
+$ 42space recipe list
+no script recipes (create one with `42space recipe new <name> --version <v>`)
+[exit 0]
+
+$ 42space journal
+journal is empty (install-like commands appear here once the shell hook sees them)
+[exit 0]

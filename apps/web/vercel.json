@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "pnpm build",
+  "outputDirectory": "dist/client",
+  "redirects": [
+    { "source": "/github", "destination": "https://github.com/DevRoots-Studio/42space", "permanent": true },
+    { "source": "/docs", "destination": "https://docs.42space.siglag.com", "permanent": true },
+    { "source": "/docs/:path*", "destination": "https://docs.42space.siglag.com/:path*", "permanent": true }
+  ]
+}

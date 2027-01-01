@@ -1,0 +1,30 @@
+{
+  "name": "@42space/ui",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    "./*": "./src/*"
+  },
+  "scripts": {
+    "check-types": "tsc",
+    "lint": "tsc"
+  },
+  "dependencies": {
+    "@fontsource-variable/commit-mono": "^6.0.2",
+    "@fontsource-variable/special-gothic": "^6.0.1",
+    "@fontsource/special-gothic-expanded-one": "^6.0.1"
+  },
+  "peerDependencies": {
+    "@tanstack/react-router": "^1.172.1",
+    "react": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tanstack/react-router": "^1.172.1",
+    "@types/react": "^19.3.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

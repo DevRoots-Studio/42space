@@ -1,0 +1,39 @@
+/*
+ * The colours come from the hall. Blue is the building: the floor, the desks, the machines.
+ * Orange, yellow, sky and white are the blocks of your setup. Ink is the writing on them.
+ */
+:root {
+  color-scheme: light;
+  --blue: #2336ef;
+  --orange: #ff7417;
+  --yellow: #ffc62e;
+  --sky: #9cc7ff;
+
+  --page: #ffffff;
+  --panel: #f3f5ff;
+  --ink: #0a0f3d;
+  --ink-soft: #474d7e;
+  --line: #d5daf7;
+  --link: #2336ef;
+  --tint: #e9ecff;
+  --caution: #fff0c9;
+  --code-title: #a83e00;
+
+  /* Terminals are dark in every theme. */
+  --screen: #0a0f3d;
+  --screen-text: #eef1ff;
+  --screen-dim: #a7aede;
+  --screen-line: #2c3475;
+  --screen-ok: #7fe0b2;
+  --screen-yours: #ff9a57;
+
+  --shadow: 0 24px 60px -24px rgb(10 15 61 / 0.55);
+
+  --display: "Special Gothic Expanded One", "Arial Black", system-ui, sans-serif;
+  --sans: "Special Gothic Variable", "Segoe UI", system-ui, sans-serif;
+  --mono: "Commit Mono Variable", ui-monospace, Consolas, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --radius: 20px;
+  --radius-small: 10px;
+}

@@ -1,8 +1,15 @@
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="apps/web/public/logo-dark.svg">
+    <img src="apps/web/public/logo.svg" alt="" width="72" height="72">
+  </picture>
+</p>
+
 # 42space
 
-[![CI](https://github.com/siglag/42space/actions/workflows/ci.yml/badge.svg)](https://github.com/siglag/42space/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/siglag/42space)](https://github.com/siglag/42space/releases)
-[![License: MIT](https://img.shields.io/badge/license-MIT-teal.svg)](LICENSE)
+[![CI](https://github.com/DevRoots-Studio/42space/actions/workflows/ci.yml/badge.svg)](https://github.com/DevRoots-Studio/42space/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/DevRoots-Studio/42space)](https://github.com/DevRoots-Studio/42space/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-ff7417.svg)](LICENSE)
 
 **Log in to any 42 machine. Your setup is already there.**
 
@@ -12,7 +19,8 @@ git-tracked description of your environment in HOME and rebuilds it in
 goinfre on whichever machine you sit at: your tools, VS Code extensions,
 projects and their secret files. No sudo, no dependencies, no slower shell.
 
-📖 **Documentation: [42space.vercel.app](https://42space.vercel.app)**
+🌐 **Website: [42space.siglag.com](https://42space.siglag.com)**, with a console you can try in the browser\
+📖 **Documentation: [docs.42space.siglag.com](https://docs.42space.siglag.com)**
 
 ```text
 HOME (follows you)                       /goinfre/$USER (this machine)
@@ -28,7 +36,7 @@ HOME (follows you)                       /goinfre/$USER (this machine)
 Requires Linux and Python 3.11+.
 
 ```bash
-git clone https://github.com/siglag/42space ~/42space
+git clone https://github.com/DevRoots-Studio/42space ~/42space
 ~/42space/install.sh     # builds a single-file app and a launcher; does not edit rc files
 42space migrate          # shows a diff, then adds one block to ~/.zshrc and ~/.bashrc
 ```
@@ -51,7 +59,7 @@ git clone https://github.com/siglag/42space ~/42space
 
 Open a terminal on a new machine and 42space restores everything in the
 background. `42space --help` lists every command, and the
-[guide](https://42space.vercel.app/docs/guide/introduction) covers each one.
+[guide](https://docs.42space.siglag.com/guide/introduction) covers each one.
 
 ## Guarantees
 
@@ -68,7 +76,7 @@ background. `42space --help` lists every command, and the
 ## Contributing
 
 This is a pnpm monorepo: the app is in [`apps/cli`](apps/cli) (Python,
-standard library only) and the documentation site in [`apps/docs`](apps/docs).
+standard library only) the website in [`apps/web`](apps/web) and the documentation in [`apps/docs`](apps/docs).
 
 Bug reports, ideas and pull requests are welcome. See
 [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup and conventions,
