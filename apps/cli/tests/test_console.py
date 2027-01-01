@@ -15,6 +15,7 @@ from space42.cli.tui import (
     INBOX,
     SECTIONS,
     Console,
+    _body,
     capture,
     check_line,
     needs_confirmation,
@@ -92,6 +93,9 @@ class ConsoleTest(Sandbox):
         for char in text:
             console.handle(char)
         console.handle("ENTER")
+
+    def screen(self, console: Console) -> str:
+        return "\n".join(text for text, _ in _body(console, 40, 100))
 
     def test_panels_wrap_around(self) -> None:
         console = self.console()
@@ -173,6 +177,27 @@ class ConsoleTest(Sandbox):
         console.handle("DOWN")
         console.handle("ENTER")
         self.assertEqual(console.shown.argv, ["status"])
+        self.assertIn("no tools managed yet", self.screen(console))
+        console.handle("ESC")
+        self.assertIn("42space doctor", self.screen(console))  # the list of runs is back
+
+    def test_output_covers_rows_until_esc(self) -> None:
+        console = self.console()
+        for title in ("Tools", INBOX, HELP):
+            console.select(console.index_of(title))
+            before = self.screen(console)
+            self.type_line(console, "env list")
+            self.assertIn("no managed variables yet", self.screen(console), title)
+            console.handle("ESC")
+            self.assertEqual(self.screen(console), before, title)
+
+    def test_hidden_findings_cannot_be_decided(self) -> None:
+        inbox.merge(self.paths, [Candidate(kind="npm", key="left-pad", summary="npm package left-pad is not managed")])
+        console = self.console()
+        console.select(console.index_of(INBOX))
+        self.type_line(console, "env list")
+        console.handle("i")
+        self.assertEqual(len(inbox.pending(self.paths)), 1)
 
     def test_inbox_decisions_are_recorded(self) -> None:
         candidate = Candidate(kind="npm", key="left-pad", summary="npm package left-pad is not managed")

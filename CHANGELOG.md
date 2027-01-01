@@ -21,6 +21,11 @@ version may change behaviour; such changes are called out below.
 
 ### Fixed
 
+- `42space gc` no longer deletes the installed VS Code extensions, including
+  the ones 42space does not manage.
+- Console: Enter in **Activity** shows the output of the chosen command. A
+  command run from a panel with rows (Tools, Repos, Inbox and so on) or from
+  Help shows its output too; Esc goes back.
 - Repo secrets: a secret that git tracks is no longer moved out of the clone
   (it would show as deleted and break pulls); `repos` says so and how to fix it.
 - A goinfre folder that is not a clone yet but holds only the repo's secret

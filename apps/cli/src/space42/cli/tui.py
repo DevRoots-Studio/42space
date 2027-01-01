@@ -361,6 +361,7 @@ class Console:
     scroll: int = 0
     cursor: int = 0
     detail: bool = False  # an item is open: its keys act on it
+    covered: bool = False  # the last output covers a panel that has rows or text of its own
     history: list[Outcome] = field(default_factory=list)
     cache: dict[tuple[str, ...], Outcome] = field(default_factory=dict)
     mode: str = "browse"  # browse | input | confirm
@@ -375,6 +376,10 @@ class Console:
     @property
     def title(self) -> str:
         return SECTIONS[self.index][0]
+
+    @property
+    def shows_output(self) -> bool:
+        return self.covered or SECTIONS[self.index][1] is not None
 
     def buffer_line(self) -> str:
         return "42space " + self.buffer
@@ -414,6 +419,9 @@ class Console:
         if problem:
             self._say(problem, "error")
             return
+        # Rows stay in view while their keys work on them; anywhere else the output is what was asked for.
+        on_rows = self.detail or (self.title == INBOX and argv[0] == "scan")
+        self.covered = SECTIONS[self.index][1] is None and not on_rows
         self._say(f"running 42space {shlex.join(argv)} …")
         if self.before_run:
             self.before_run(self.message)
@@ -440,7 +448,7 @@ class Console:
     def select(self, index: int) -> None:
         self.index = index % len(SECTIONS)
         self.scroll = self.cursor = 0
-        self.detail = False
+        self.detail = self.covered = False
         if self.mode == "browse":
             self._say("")
         if self.title == HELP:
@@ -503,10 +511,13 @@ class Console:
             argv = argv[1:]
         self.typed.append(line)
         del self.typed[:-100]
+        self.detail = False
         self.run_action(argv)
 
     def _move(self, delta: int) -> None:
-        if self.title in (INBOX, ACTIVITY):
+        if self.covered:
+            self.scroll = max(0, self.scroll + delta)
+        elif self.title in (INBOX, ACTIVITY):
             self.cursor = min(max(0, self.cursor + delta), max(0, len(self.rows()) - 1))
         elif self.title in ITEM_PANELS:
             self.cursor = min(max(0, self.cursor + delta), max(0, len(self.items()) - 1))
@@ -530,6 +541,9 @@ class Console:
         return False
 
     def _handle_browse(self, key: str) -> None:
+        if self.covered and key in ("BACK", "ESC", "ENTER"):
+            self.covered = False
+            return
         if self.detail and self._handle_detail(key):
             return
         if key == "q":
@@ -567,9 +581,9 @@ class Console:
             self.run_action(["gc"])
         elif key == "C":
             self.execute(["clean", "browsers", "--dry-run"])
-        elif key == "d" and self.title == INBOX:
+        elif key == "d" and self.title == INBOX and not self.covered:
             self._decide_selected("done")
-        elif key == "i" and self.title == INBOX:
+        elif key == "i" and self.title == INBOX and not self.covered:
             self._decide_selected("ignore")
         elif key == "d":
             self.select(self.index_of("Doctor"))
@@ -602,7 +616,7 @@ class Console:
         elif self.title == ACTIVITY:
             rows = self.rows()
             if rows:
-                self.shown, self.scroll = rows[min(self.cursor, len(rows) - 1)], 0
+                self.shown, self.scroll, self.covered = rows[min(self.cursor, len(rows) - 1)], 0, True
                 self._say(f"showing: {rows[min(self.cursor, len(rows) - 1)].command}")
         elif self.title != HELP:
             self.refresh(force=True)
@@ -679,6 +693,8 @@ def _tag_pairs(console: Console) -> list[tuple[str, str]]:
         return [("Enter", "run"), ("Esc", "cancel"), ("↑", "last command")]
     if console.mode == "confirm":
         return [("y", "yes"), ("any", "no")]
+    if console.covered:
+        return [("Esc", "back"), ("↑↓", "scroll"), (":", "command"), ("?", "help"), ("q", "quit")]
     if console.detail:
         pairs = [("Esc", "back")]
         items = console.items()
@@ -746,6 +762,8 @@ def _wrap(text: str, width: int, style: str = "", indent: str = "") -> list[tupl
 
 
 def _body(console: Console, height: int, width: int) -> list[tuple[str, str]]:
+    if console.shows_output:
+        return _output_body(console, height, width)
     if console.title == HELP:
         wrapped = [row for line in HELP_INTRO for row in _wrap(line, width)]
         wrapped.append(("", ""))
@@ -778,6 +796,10 @@ def _body(console: Console, height: int, width: int) -> list[tuple[str, str]]:
             out.extend(_wrap(detail, width, "muted", indent="  "))
         top = max(0, 2 * selected - height // 2)
         return out[top: top + height]
+    return []
+
+
+def _output_body(console: Console, height: int, width: int) -> list[tuple[str, str]]:
     if console.shown is None:
         return [("press r to run this panel, or : to type a command", "muted")]
     shown = console.shown
