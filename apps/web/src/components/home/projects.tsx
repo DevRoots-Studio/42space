@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { docsPage } from "@42space/ui/site.ts";
 
 export function Projects() {
   return (
@@ -15,9 +15,9 @@ export function Projects() {
             is saved beside it.
           </p>
           <p>
-            <Link to="/docs/$section/$page" params={{ section: "guide", page: "repos" }}>
+            <a href={docsPage("guide/repos")}>
               How projects and secrets work
-            </Link>
+            </a>
           </p>
         </div>
         <pre tabIndex={0}>

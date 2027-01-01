@@ -1,7 +1,7 @@
 import { useRouter } from "@tanstack/react-router";
 import { type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
-import type { SearchEntry } from "../../../plugins/docs.ts";
-import { SearchIcon } from "../icons.tsx";
+import type { SearchEntry } from "../../plugins/docs.ts";
+import { SearchIcon } from "@42space/ui/icons.tsx";
 
 const LIMIT = 8;
 

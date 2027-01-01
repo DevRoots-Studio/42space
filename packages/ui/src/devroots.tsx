@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { devroots } from "../site.ts";
+import { devroots } from "./site.ts";
 
 const HEXAGON =
   "M87.88,25Q100,18 112.12,25L158.89,52Q171.01,59 171.01,73L171.01,127Q171.01,141 158.89,148L112.12,175Q100,182 87.88,175L41.11,148Q28.99,141 28.99,127L28.99,73Q28.99,59 41.11,52Z";

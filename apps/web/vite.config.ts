@@ -1,9 +1,7 @@
-import { fileURLToPath } from "node:url";
+import { site } from "@42space/ui/site.ts";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
-import { docs } from "./plugins/docs.ts";
-import { site } from "./src/site.ts";
 
 export default defineConfig({
   define: {
@@ -11,7 +9,6 @@ export default defineConfig({
     __VERCEL__: JSON.stringify(Boolean(process.env.VERCEL)),
   },
   plugins: [
-    docs(fileURLToPath(new URL("./content/docs", import.meta.url))),
     // Every page is written to a file, so any static host can serve the site.
     tanstackStart({
       prerender: { enabled: true, crawlLinks: true },

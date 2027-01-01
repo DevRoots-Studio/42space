@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
-import { site } from "../../site.ts";
-import { DevRootsMark } from "../devroots.tsx";
-import { Logo } from "../logo.tsx";
+import { docsPage, site } from "@42space/ui/site.ts";
+import { DevRootsMark } from "@42space/ui/devroots.tsx";
+import { Logo } from "@42space/ui/logo.tsx";
 
 export function HomeHeader() {
   return (
@@ -10,12 +10,12 @@ export function HomeHeader() {
         <Logo />
       </Link>
       <nav aria-label="Main">
-        <Link to="/docs/$section/$page" params={{ section: "guide", page: "introduction" }}>
+        <a href={docsPage("guide/introduction")}>
           Guide
-        </Link>
-        <Link to="/docs/$section/$page" params={{ section: "reference", page: "cli" }}>
+        </a>
+        <a href={docsPage("reference/cli")}>
           Commands
-        </Link>
+        </a>
         <a href={site.repo}>GitHub</a>
       </nav>
       <a className="by" href="#devroots">

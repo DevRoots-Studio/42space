@@ -11,8 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as R404RouteImport } from './routes/404'
-import { Route as DocsIndexRouteImport } from './routes/docs.index'
-import { Route as DocsSectionPageRouteImport } from './routes/docs.$section.$page'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -24,49 +22,31 @@ const R404Route = R404RouteImport.update({
   path: '/404',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DocsIndexRoute = DocsIndexRouteImport.update({
-  id: '/docs/',
-  path: '/docs/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DocsSectionPageRoute = DocsSectionPageRouteImport.update({
-  id: '/docs/$section/$page',
-  path: '/docs/$section/$page',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/404': typeof R404Route
-  '/docs/': typeof DocsIndexRoute
-  '/docs/$section/$page': typeof DocsSectionPageRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/404': typeof R404Route
-  '/docs': typeof DocsIndexRoute
-  '/docs/$section/$page': typeof DocsSectionPageRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/404': typeof R404Route
-  '/docs/': typeof DocsIndexRoute
-  '/docs/$section/$page': typeof DocsSectionPageRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/404' | '/docs/' | '/docs/$section/$page'
+  fullPaths: '/' | '/404'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/404' | '/docs' | '/docs/$section/$page'
-  id: '__root__' | '/' | '/404' | '/docs/' | '/docs/$section/$page'
+  to: '/' | '/404'
+  id: '__root__' | '/' | '/404'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   R404Route: typeof R404Route
-  DocsIndexRoute: typeof DocsIndexRoute
-  DocsSectionPageRoute: typeof DocsSectionPageRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -85,28 +65,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof R404RouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/docs/': {
-      id: '/docs/'
-      path: '/docs'
-      fullPath: '/docs/'
-      preLoaderRoute: typeof DocsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/docs/$section/$page': {
-      id: '/docs/$section/$page'
-      path: '/docs/$section/$page'
-      fullPath: '/docs/$section/$page'
-      preLoaderRoute: typeof DocsSectionPageRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   R404Route: R404Route,
-  DocsIndexRoute: DocsIndexRoute,
-  DocsSectionPageRoute: DocsSectionPageRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

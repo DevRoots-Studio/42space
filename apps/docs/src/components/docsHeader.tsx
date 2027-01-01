@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { useRef } from "react";
-import { site } from "../../site.ts";
-import { CloseIcon, MenuIcon } from "../icons.tsx";
-import { Logo } from "../logo.tsx";
-import { ThemeToggle } from "../themeToggle.tsx";
+import { site } from "@42space/ui/site.ts";
+import { CloseIcon, MenuIcon } from "@42space/ui/icons.tsx";
+import { Logo } from "@42space/ui/logo.tsx";
+import { ThemeToggle } from "./themeToggle.tsx";
 import { DocsNav } from "./docsNav.tsx";
 import { Search } from "./search.tsx";
 
@@ -19,19 +19,19 @@ export function DocsHeader({ section }: { section: string }) {
       >
         <MenuIcon />
       </button>
-      <Link to="/" aria-label="42space home">
+      <a href={site.url} aria-label="42space home">
         <Logo />
-      </Link>
+      </a>
       <nav aria-label="Main">
         <Link
-          to="/docs/$section/$page"
+          to="/$section/$page"
           params={{ section: "guide", page: "introduction" }}
           aria-current={section === "guide" ? "true" : undefined}
         >
           Guide
         </Link>
         <Link
-          to="/docs/$section/$page"
+          to="/$section/$page"
           params={{ section: "reference", page: "cli" }}
           aria-current={section === "reference" ? "true" : undefined}
         >

@@ -1,7 +1,2 @@
-@import "@fontsource/special-gothic-expanded-one/400.css";
-@import "@fontsource-variable/special-gothic/wght.css";
-@import "@fontsource-variable/commit-mono/wght.css";
-@import "./tokens.css";
-@import "./base.css";
+@import "@42space/ui/styles/index.css";
 @import "./home.css";
-@import "./docs.css";

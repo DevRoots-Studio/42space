@@ -1,8 +1,5 @@
-import { site } from "./site.ts";
-
 /** The tags that differ per page. */
-export function pageHead({ title, description, path }: { title: string; description: string; path: string }) {
-  const url = `${site.url}${path}`;
+export function pageHead({ title, description, url }: { title: string; description: string; url: string }) {
   return {
     meta: [
       { title },

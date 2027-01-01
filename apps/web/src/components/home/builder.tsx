@@ -1,6 +1,6 @@
-import { Link } from "@tanstack/react-router";
+import { docsPage } from "@42space/ui/site.ts";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CopyButton } from "../copyButton.tsx";
+import { CopyButton } from "@42space/ui/copyButton.tsx";
 import type { Block } from "./scene/parts.ts";
 import type { Pile } from "./scene/pile.ts";
 
@@ -140,9 +140,9 @@ export function Builder() {
           <p>
             Each <code>add</code> installs a tool here and writes it down for every other machine. Anything else you can
             download works too, and the unusual cases can be a{" "}
-            <Link to="/docs/$section/$page" params={{ section: "guide", page: "script-recipes" }}>
+            <a href={docsPage("guide/script-recipes")}>
               script you approve
-            </Link>
+            </a>
             .
           </p>
         </div>

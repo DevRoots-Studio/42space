@@ -7,12 +7,12 @@ import { Install } from "../components/home/install.tsx";
 import { Projects } from "../components/home/projects.tsx";
 import { Review } from "../components/home/review.tsx";
 import { Rules } from "../components/home/rules.tsx";
-import { SiteFooter } from "../components/siteFooter.tsx";
-import { pageHead } from "../head.ts";
-import { site } from "../site.ts";
+import { SiteFooter } from "@42space/ui/siteFooter.tsx";
+import { pageHead } from "@42space/ui/head.ts";
+import { site } from "@42space/ui/site.ts";
 
 export const Route = createFileRoute("/")({
-  head: () => pageHead({ title: site.title, description: site.description, path: "/" }),
+  head: () => pageHead({ title: site.title, description: site.description, url: site.url }),
   component: Home,
 });
 

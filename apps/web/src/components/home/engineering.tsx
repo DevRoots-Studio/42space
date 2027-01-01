@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { site } from "../../site.ts";
+import { site } from "@42space/ui/site.ts";
 
 /** The layers enforced by apps/cli/tests/test_architecture.py, top to bottom. */
 const LAYERS = [

@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { docsPage } from "@42space/ui/site.ts";
 import { type KeyboardEvent, type MouseEvent, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { commandLine, type Outcome, PANELS, Session } from "./session.ts";
 
@@ -357,9 +357,9 @@ export function Console() {
         <p className="caption">
           It answers the way the real tool does. The student, the computers and the versions are examples, and installs
           are sped up.{" "}
-          <Link to="/docs/$section/$page" params={{ section: "guide", page: "console" }}>
+          <a href={docsPage("guide/console")}>
             Read the console guide
-          </Link>{" "}
+          </a>{" "}
           or{" "}
           <button type="button" onClick={() => session.restart()}>
             start over

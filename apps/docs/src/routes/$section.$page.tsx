@@ -1,13 +1,14 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import type { Doc } from "../../plugins/docs.ts";
-import { DocPage } from "../components/docs/docPage.tsx";
-import { pageHead } from "../head.ts";
+import { DocPage } from "../components/docPage.tsx";
+import { pageHead } from "@42space/ui/head.ts";
+import { site } from "@42space/ui/site.ts";
 
-const pages = import.meta.glob<Doc>("../../content/docs/*/*.md", { import: "default" });
+const pages = import.meta.glob<Doc>("../../content/*/*.md", { import: "default" });
 
-export const Route = createFileRoute("/docs/$section/$page")({
+export const Route = createFileRoute("/$section/$page")({
   loader: async ({ params: { section, page } }) => {
-    const load = pages[`../../content/docs/${section}/${page}.md`];
+    const load = pages[`../../content/${section}/${page}.md`];
     if (!load) throw notFound();
     return load();
   },
@@ -15,7 +16,7 @@ export const Route = createFileRoute("/docs/$section/$page")({
   staleTime: Number.POSITIVE_INFINITY,
   head: ({ loaderData }) =>
     loaderData
-      ? pageHead({ ...loaderData, title: `${loaderData.title} | 42space docs` })
+      ? pageHead({ ...loaderData, title: `${loaderData.title} | 42space docs`, url: site.docs + loaderData.path })
       : { meta: [{ title: "Page not found | 42space" }] },
   component: Page,
 });

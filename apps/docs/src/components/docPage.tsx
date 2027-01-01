@@ -1,10 +1,10 @@
 import { Link, useRouter } from "@tanstack/react-router";
 import { type MouseEvent, useEffect, useState } from "react";
 import nav from "virtual:docs/nav";
-import type { Doc, Heading } from "../../../plugins/docs.ts";
-import { site } from "../../site.ts";
-import { copyText } from "../copyButton.tsx";
-import { SiteFooter } from "../siteFooter.tsx";
+import type { Doc, Heading } from "../../plugins/docs.ts";
+import { site } from "@42space/ui/site.ts";
+import { copyText } from "@42space/ui/copyButton.tsx";
+import { SiteFooter } from "@42space/ui/siteFooter.tsx";
 import { DocsHeader } from "./docsHeader.tsx";
 import { DocsNav } from "./docsNav.tsx";
 
@@ -34,7 +34,7 @@ export function DocPage({ doc }: { doc: Doc }) {
 
   return (
     <div className="docs">
-      <DocsHeader section={doc.path.split("/")[2]} />
+      <DocsHeader section={doc.path.split("/")[1]} />
       <div className="docs-body">
         <aside className="docs-side">
           <DocsNav />
@@ -61,7 +61,7 @@ export function DocPage({ doc }: { doc: Doc }) {
             )}
           </nav>
           <p className="edit">
-            <a href={`${site.repo}/edit/main/apps/web/content${doc.path}.md`}>Edit this page on GitHub</a>
+            <a href={`${site.repo}/edit/main/apps/docs/content${doc.path}.md`}>Edit this page on GitHub</a>
           </p>
         </main>
         {contents.length > 1 && <Contents key={doc.path} headings={contents} />}

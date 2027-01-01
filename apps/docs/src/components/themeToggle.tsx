@@ -1,4 +1,4 @@
-import { MoonIcon, SunIcon } from "./icons.tsx";
+import { MoonIcon, SunIcon } from "@42space/ui/icons.tsx";
 
 /** Runs before the first paint: a saved choice wins over the system setting. */
 export const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch{}`;

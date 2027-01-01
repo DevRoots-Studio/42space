@@ -19,7 +19,7 @@
   --caution: #fff0c9;
   --code-title: #a83e00;
 
-  /* Terminals stay dark in both themes. */
+  /* Terminals are dark in every theme. */
   --screen: #0a0f3d;
   --screen-text: #eef1ff;
   --screen-dim: #a7aede;
@@ -36,35 +36,4 @@
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --radius: 20px;
   --radius-small: 10px;
-}
-
-/* The documentation has a dark theme. The home page keeps its own colours. */
-:root[data-theme="dark"]:not(:has(.home)) {
-  color-scheme: dark;
-  --page: #080b2b;
-  --panel: #11164a;
-  --ink: #eef1ff;
-  --ink-soft: #a7aede;
-  --line: #2a3172;
-  --link: #a3b4ff;
-  --tint: #1a2163;
-  --caution: #3a2f1c;
-  --code-title: #ffab74;
-  --screen: #050720;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"], :has(.home)) {
-    color-scheme: dark;
-    --page: #080b2b;
-    --panel: #11164a;
-    --ink: #eef1ff;
-    --ink-soft: #a7aede;
-    --line: #2a3172;
-    --link: #a3b4ff;
-    --tint: #1a2163;
-    --caution: #3a2f1c;
-    --code-title: #ffab74;
-    --screen: #050720;
-  }
 }

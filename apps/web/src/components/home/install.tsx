@@ -1,6 +1,5 @@
-import { Link } from "@tanstack/react-router";
-import { site } from "../../site.ts";
-import { CopyButton } from "../copyButton.tsx";
+import { docsPage, site } from "@42space/ui/site.ts";
+import { CopyButton } from "@42space/ui/copyButton.tsx";
 
 const STEPS = [
   [`git clone ${site.repo} ~/42space`, "Get the source"],
@@ -17,9 +16,9 @@ export function Install() {
           <h2 id="install-title">Set it up once</h2>
           <p>
             You need Linux, git and Python 3.11 or newer. Then log in on another machine and open a terminal. The{" "}
-            <Link to="/docs/$section/$page" params={{ section: "guide", page: "quick-start" }}>
+            <a href={docsPage("guide/quick-start")}>
               quick start
-            </Link>{" "}
+            </a>{" "}
             covers the rest.
           </p>
         </div>

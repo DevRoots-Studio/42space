@@ -1,5 +1,3 @@
-declare const __VERCEL__: boolean;
-
 declare module "virtual:docs/nav" {
   const nav: import("../plugins/docs.ts").NavItem[];
   export default nav;

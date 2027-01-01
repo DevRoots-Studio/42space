@@ -95,7 +95,7 @@ function read(file: string, base: string): Source {
   const slug = relative(base, file).replaceAll("\\", "/").replace(/\.md$/, "");
   return {
     file,
-    path: `/docs/${slug}`,
+    path: `/${slug}`,
     section: slug.split("/")[0],
     order: Number(data.sidebar_position ?? 99),
     data: { ...data, title: match[2].trim() },
@@ -156,7 +156,7 @@ async function createMarkdown(base: string): Promise<MarkdownIt> {
   md.renderer.rules.link_open = (tokens, index, options, env, self) => {
     const token = tokens[index];
     const href = String(token.attrGet("href"));
-    if (!/^([a-z]+:|\/)/i.test(href)) token.attrSet("href", resolveLink(href, (env as Env).file, base, anchorsOf));
+    if (!/^[a-z]+:/i.test(href)) token.attrSet("href", resolveLink(href, (env as Env).file, base, anchorsOf));
     return link ? link(tokens, index, options, env, self) : self.renderToken(tokens, index, options);
   };
 
@@ -213,7 +213,7 @@ function resolveLink(href: string, from: string, base: string, anchorsOf: (file:
   const file = target ? resolve(dirname(from), target) : from;
   if (!existsSync(file)) throw new Error(`${from}: broken link to ${href}`);
   if (hash && !anchorsOf(file).has(hash)) throw new Error(`${from}: no heading for ${href}`);
-  const path = posix.join("/docs", relative(base, file).replaceAll("\\", "/").replace(/\.md$/, ""));
+  const path = posix.join("/", relative(base, file).replaceAll("\\", "/").replace(/\.md$/, ""));
   return hash ? `${path}#${hash}` : path;
 }
 
