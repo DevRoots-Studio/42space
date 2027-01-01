@@ -153,7 +153,7 @@ export function Builder() {
             <label key={name}>
               <input type="checkbox" checked={picked.includes(name)} onChange={() => toggle(name)} />
               <span>
-                <b>{name}</b> {about}
+                <b>{name}</b> <small>{about}</small>
               </span>
             </label>
           ))}
