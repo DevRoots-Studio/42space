@@ -1,8 +1,15 @@
+<p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="apps/web/public/logo-dark.svg">
+    <img src="apps/web/public/logo.svg" alt="" width="72" height="72">
+  </picture>
+</p>
+
 # 42space
 
 [![CI](https://github.com/siglag/42space/actions/workflows/ci.yml/badge.svg)](https://github.com/siglag/42space/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/siglag/42space)](https://github.com/siglag/42space/releases)
-[![License: MIT](https://img.shields.io/badge/license-MIT-teal.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-ff7417.svg)](LICENSE)
 
 **Log in to any 42 machine. Your setup is already there.**
 
@@ -68,7 +75,7 @@ background. `42space --help` lists every command, and the
 ## Contributing
 
 This is a pnpm monorepo: the app is in [`apps/cli`](apps/cli) (Python,
-standard library only) and the documentation site in [`apps/docs`](apps/docs).
+standard library only) and the website, with the documentation, in [`apps/web`](apps/web).
 
 Bug reports, ideas and pull requests are welcome. See
 [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup and conventions,

@@ -7,6 +7,12 @@ version may change behaviour; such changes are called out below.
 
 ## [Unreleased]
 
+### Changed
+
+- New website, with its own home page (a 3D cluster you can walk your setup
+  through) and a new logo. The documentation keeps its addresses and has a
+  faster search.
+
 ### Added
 
 - TUI panels are bordered and keys show as tags. Tools, Repos and VS Code open
