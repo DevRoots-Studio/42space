@@ -1,4 +1,3 @@
-import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { HomeHeader } from "./homeHeader.tsx";
 import type { Hall as HallScene } from "./scene/hall.ts";
@@ -112,9 +111,9 @@ export function Hall() {
               <a className="button primary" href="#install">
                 Install 42space
               </a>
-              <Link className="button" to="/docs/$section/$page" params={{ section: "guide", page: "introduction" }}>
-                Read the guide
-              </Link>
+              <a className="button" href="#console">
+                Try it here
+              </a>
             </p>
             <button type="button" className="move" hidden={state !== "on"} onClick={() => scene.current?.moveAnywhere()}>
               Change seats
