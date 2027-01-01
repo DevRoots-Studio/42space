@@ -297,6 +297,10 @@
   font-weight: 650;
 }
 
+.shelf small {
+  font-size: inherit;
+}
+
 .pile {
   align-self: stretch;
   position: relative;
@@ -1126,11 +1130,6 @@
     font-size: clamp(2.6rem, 11.8vw, 5.5rem);
   }
 
-  .opening .actions {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
   .story > section {
     align-items: start;
     min-height: 150vh;
@@ -1159,26 +1158,258 @@
     display: none;
   }
 
-  .builder > .wrap,
-  .rules dl {
-    grid-template-columns: minmax(0, 1fr);
+  .home-header {
+    gap: 16px;
+  }
+
+  .home-header .logo {
+    font-size: 1.25rem;
+  }
+
+  .home-header nav {
+    gap: 16px;
+  }
+
+  .home-header nav a {
+    padding-block: 9px;
+  }
+
+  /* On a short screen the pile stands behind this one. */
+  .opening .button:not(.primary) {
+    background: var(--blue);
+  }
+
+  .story h2 {
+    font-size: clamp(2rem, 9.2vw, 2.6rem);
+  }
+
+  .slab {
+    padding-block: 64px calc(64px + var(--round));
+  }
+
+  .intro {
+    gap: 18px;
+    margin-bottom: 32px;
+  }
+
+  .intro p,
+  .review h2 + p {
+    font-size: 1.125rem;
+  }
+
+  /* The tools and the pile stay side by side, so a tap shows at once. */
+  .builder > .wrap {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 28px 8px;
+  }
+
+  .shelf legend {
+    margin-bottom: 4px;
+  }
+
+  .shelf span {
+    padding: 12px 0 12px 34px;
+  }
+
+  .shelf small {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .shelf b {
+    font-size: 1.125rem;
+  }
+
+  .shelf input {
+    top: 12px;
   }
 
   .pile {
-    min-height: 440px;
+    min-height: 0;
+  }
+
+  .script {
+    padding: 16px 18px 20px;
+    border-radius: 20px;
+  }
+
+  .script pre,
+  .projects pre {
+    font-size: 0.875rem;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+  }
+
+  .tries {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .console .tries button {
+    padding: 11px 8px;
+    font-size: 1rem;
+  }
+
+  .console .tries .seat {
+    grid-column: 1 / -1;
+  }
+
+  /* The last tab in sight fades, to say there are more. */
+  .tui .panels {
+    padding-right: 48px;
+    mask-image: linear-gradient(to left, transparent, #000000 48px);
+  }
+
+  .projects > .wrap,
+  .review > .wrap {
+    gap: 24px;
+  }
+
+  .projects pre {
+    margin-top: 8px;
+    padding: 18px;
+    border-radius: 20px;
+    font-size: 0.8125rem;
+  }
+
+  .review h2 + p {
+    margin-top: 18px;
+  }
+
+  .choices {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .choices button {
+    justify-content: center;
+    padding: 16px 4px;
+    border-radius: 16px;
+    font-size: 1.0625rem;
+  }
+
+  .choices kbd {
+    display: none;
+  }
+
+  .file {
+    padding: 16px 18px;
+  }
+
+  .rules dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    margin-top: 36px;
+  }
+
+  .rules dt {
+    margin-bottom: 6px;
+  }
+
+  .layers svg {
+    justify-self: center;
+    max-width: 250px;
   }
 
   .layers ol {
+    grid-auto-rows: auto;
     padding: 0;
   }
 
   .layers li {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2px;
+    grid-template-columns: 8.2rem minmax(0, 1fr);
+    gap: 12px;
     padding-block: 9px;
+    line-height: 1.4;
   }
 
-  .command {
-    padding: 12px 12px 12px 18px;
+  .layers li b {
+    font-size: 1rem;
+  }
+
+  .layers li span {
+    font-size: 1rem;
+  }
+
+  .engineering dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 16px;
+    margin-block: 48px 32px;
+  }
+
+  .engineering dd {
+    font-size: 1.75rem;
+  }
+
+  .install {
+    padding-bottom: 64px;
+  }
+
+  /* Copy moves up beside the step, which leaves the command the full width. */
+  .install ol {
+    gap: 22px;
+  }
+
+  .install li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 16px;
+    margin-top: 0;
+  }
+
+  .install .command {
+    display: contents;
+  }
+
+  .install .command code {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: 14px 18px;
+    border-radius: 16px;
+    background: var(--ink);
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  .install .copy {
+    min-height: 40px;
+    border-color: transparent;
+    border-radius: 12px;
+  }
+}
+
+/*
+ * On a tall screen the hall fills the lower half, under the text. Each part of the text shows
+ * only once it has scrolled clear of the piles.
+ */
+@media (max-width: 800px) and (orientation: portrait) {
+  .story > section:not(.opening) {
+    min-height: 120vh;
+  }
+
+  .story > section:last-child {
+    min-height: 140vh;
+  }
+
+  @supports (animation-timeline: view()) {
+    .story > section:not(.opening) .wrap > * {
+      animation: clear-the-piles linear both;
+      animation-timeline: view();
+      animation-range: cover 43% cover 53%;
+    }
+
+    /* The piles reach higher once every seat has one. */
+    .story > section:last-child .wrap > * {
+      animation-range: cover 54% cover 63%;
+    }
+  }
+}
+
+@keyframes clear-the-piles {
+  from {
+    opacity: 0;
   }
 }
