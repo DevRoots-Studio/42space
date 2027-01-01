@@ -393,6 +393,91 @@ a:has(> .logo) {
   }
 }
 
+@media (max-width: 560px) {
+  /* Buttons share the row, or take one each when they don't fit. */
+  .actions {
+    gap: 12px 8px;
+  }
+
+  .actions .button {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding-inline: clamp(13px, 4.2vw, 20px);
+  }
+
+  /* The hexagon stands beside the name, and everything else runs below both. */
+  .devroots {
+    padding-block: 64px 40px;
+  }
+
+  .devroots > .wrap {
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 24px 18px;
+  }
+
+  .devroots > .wrap > div {
+    display: contents;
+  }
+
+  .devroots :is(p, ul) {
+    grid-column: 1 / -1;
+  }
+
+  .devroots h2 {
+    font-size: clamp(1.5rem, 7.2vw, 2rem);
+    line-height: 1.1;
+  }
+
+  .devroots p:not(.actions) {
+    margin-block: 0;
+    font-size: 1.125rem;
+  }
+
+  .devroots ul {
+    gap: 12px;
+    margin-top: 0;
+    font-size: 1rem;
+  }
+
+  .devroots li a {
+    padding-block: 11px;
+  }
+
+  .site-footer > .wrap {
+    display: grid;
+    gap: 12px;
+    padding-bottom: max(32px, env(safe-area-inset-bottom));
+  }
+
+  .site-footer > .wrap::before {
+    height: 1px;
+    margin-bottom: 20px;
+    background: rgb(180 216 198 / 0.22);
+    content: "";
+  }
+
+  .site-footer > .wrap > div {
+    display: contents;
+  }
+
+  .site-footer > .wrap p {
+    order: 1;
+    margin-top: 0;
+    font-size: 0.9375rem;
+  }
+
+  .site-footer nav {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: 0 12px;
+  }
+
+  .site-footer nav a {
+    padding-block: 10px;
+  }
+}
+
 /* Page not found */
 
 .not-found {
