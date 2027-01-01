@@ -1,5 +1,5 @@
 ---
-sidebar_position: 5
+sidebar_position: 6
 description: VS Code extensions in goinfre, with pre-release channels and profiles.
 ---
 

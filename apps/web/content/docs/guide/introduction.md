@@ -16,22 +16,7 @@ in goinfre means doing it again on every machine.
 setup, and goinfre holds the actual installs. Log into any machine and 42space
 restores everything there in the background, without slowing down your shell.
 
-```mermaid
-flowchart LR
-  subgraph HOME["HOME (follows you)"]
-    repo["~/.config/42space<br/>tools.d/*.toml · env.toml · lock"]
-    secrets["~/.local/state/42space/secrets"]
-  end
-  subgraph G["/goinfre/$USER (this machine)"]
-    tools["42space/tools/&lt;name&gt;/&lt;version&gt;"]
-    bin["42space/bin → one PATH entry"]
-    projects["your repos"]
-  end
-  repo -- "42space sync" --> tools
-  tools --> bin
-  repo -- "clone from remote" --> projects
-  secrets -- "symlinked" --> projects
-```
+![HOME holds the description, the lock file and the secrets. On each machine, goinfre holds the installed tools, the clones of your projects, and links to the secrets.](./storage.svg)
 
 ## What it manages
 

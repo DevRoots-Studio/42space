@@ -1,5 +1,5 @@
 ---
-sidebar_position: 10
+sidebar_position: 11
 description: Find what fills HOME and move caches to goinfre.
 ---
 

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 6
+sidebar_position: 7
 description: Projects in goinfre, cloned again on every machine, with their secret files.
 ---
 

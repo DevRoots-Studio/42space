@@ -1,5 +1,5 @@
 ---
-sidebar_position: 8
+sidebar_position: 9
 description: Shell scripts for installers that can't be described declaratively, run only after approval.
 ---
 

@@ -1,5 +1,5 @@
 ---
-sidebar_position: 7
+sidebar_position: 8
 description: Scans, the review inbox and the command journal.
 ---
 

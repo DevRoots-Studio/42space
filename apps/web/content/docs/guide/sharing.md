@@ -1,5 +1,5 @@
 ---
-sidebar_position: 9
+sidebar_position: 10
 description: The environment repo, its history, pushing and the auto-commit and auto-push settings.
 ---
 

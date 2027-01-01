@@ -1,5 +1,5 @@
 ---
-sidebar_position: 3
+sidebar_position: 4
 description: "The interactive console (42space tui): run any command, see its output and what changed."
 ---
 

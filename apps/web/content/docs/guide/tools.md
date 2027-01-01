@@ -1,5 +1,5 @@
 ---
-sidebar_position: 4
+sidebar_position: 5
 description: Every kind of tool 42space installs, plus versions, upgrades and rollback.
 ---
 
