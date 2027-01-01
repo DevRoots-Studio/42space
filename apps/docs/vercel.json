@@ -4,7 +4,7 @@
   "buildCommand": "pnpm build",
   "outputDirectory": "dist/client",
   "redirects": [
-    { "source": "/github", "destination": "https://github.com/siglag/42space", "permanent": true },
+    { "source": "/github", "destination": "https://github.com/DevRoots-Studio/42space", "permanent": true },
     { "source": "/", "destination": "/guide/introduction", "permanent": false },
     { "source": "/docs", "destination": "/guide/introduction", "permanent": true },
     { "source": "/docs/:path*", "destination": "/:path*", "permanent": true }

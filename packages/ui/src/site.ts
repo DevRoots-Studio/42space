@@ -8,7 +8,7 @@ export const site = {
   title: "42space: your setup, at every seat",
   description:
     "Log in to any 42 machine and find your tools, VS Code extensions, projects and secret files already there. No sudo, no dependencies.",
-  repo: "https://github.com/siglag/42space",
+  repo: "https://github.com/DevRoots-Studio/42space",
 };
 
 /** Who builds 42space. */
