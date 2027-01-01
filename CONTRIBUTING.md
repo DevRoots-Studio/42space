@@ -27,7 +27,7 @@ You need Linux, git and Python 3.11+ for the CLI, plus Node 20+ and pnpm for
 the workspace tasks and the docs. Use pnpm: npm and yarn installs are refused.
 
 ```bash
-git clone https://github.com/siglag/42space && cd 42space
+git clone https://github.com/DevRoots-Studio/42space && cd 42space
 pnpm install        # dependencies of the websites; the CLI has none
 pnpm test           # every app's tests
 pnpm lint           # ruff for the CLI, tsc for the websites

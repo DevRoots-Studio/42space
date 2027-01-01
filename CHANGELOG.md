@@ -14,6 +14,9 @@ version may change behaviour; such changes are called out below.
   to try before installing anything.
 - The documentation has a new design and a faster search, and moved to
   [docs.42space.siglag.com](https://docs.42space.siglag.com). Old links redirect.
+- The repository moved to
+  [DevRoots-Studio/42space](https://github.com/DevRoots-Studio/42space). Existing
+  clones keep updating: GitHub redirects the old address.
 
 ### Added
 
@@ -159,11 +162,11 @@ version may change behaviour; such changes are called out below.
 
 - First version: npm and pnpm relocation to goinfre and shell PATH setup.
 
-[Unreleased]: https://github.com/siglag/42space/compare/v0.7.0...HEAD
-[0.7.0]: https://github.com/siglag/42space/compare/v0.6.0...v0.7.0
-[0.6.0]: https://github.com/siglag/42space/releases/tag/v0.6.0
-[0.5.0]: https://github.com/siglag/42space/commits/29bcb6f
-[0.4.0]: https://github.com/siglag/42space/commits/9e20550
-[0.3.0]: https://github.com/siglag/42space/commits/d29fa32
-[0.2.0]: https://github.com/siglag/42space/commits/f9ab022
-[0.1.0]: https://github.com/siglag/42space/commits/a151934
+[Unreleased]: https://github.com/DevRoots-Studio/42space/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/DevRoots-Studio/42space/compare/v0.6.0...v0.7.0
+[0.6.0]: https://github.com/DevRoots-Studio/42space/releases/tag/v0.6.0
+[0.5.0]: https://github.com/DevRoots-Studio/42space/commits/29bcb6f
+[0.4.0]: https://github.com/DevRoots-Studio/42space/commits/9e20550
+[0.3.0]: https://github.com/DevRoots-Studio/42space/commits/d29fa32
+[0.2.0]: https://github.com/DevRoots-Studio/42space/commits/f9ab022
+[0.1.0]: https://github.com/DevRoots-Studio/42space/commits/a151934

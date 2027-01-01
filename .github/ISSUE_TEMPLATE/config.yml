@@ -4,5 +4,5 @@ contact_links:
     url: https://docs.42space.siglag.com
     about: Guides and a full command reference.
   - name: Report a security problem
-    url: https://github.com/siglag/42space/security/advisories/new
+    url: https://github.com/DevRoots-Studio/42space/security/advisories/new
     about: Please report vulnerabilities privately, not as an issue.

@@ -7,8 +7,8 @@
 
 # 42space
 
-[![CI](https://github.com/siglag/42space/actions/workflows/ci.yml/badge.svg)](https://github.com/siglag/42space/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/siglag/42space)](https://github.com/siglag/42space/releases)
+[![CI](https://github.com/DevRoots-Studio/42space/actions/workflows/ci.yml/badge.svg)](https://github.com/DevRoots-Studio/42space/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/DevRoots-Studio/42space)](https://github.com/DevRoots-Studio/42space/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-ff7417.svg)](LICENSE)
 
 **Log in to any 42 machine. Your setup is already there.**
@@ -36,7 +36,7 @@ HOME (follows you)                       /goinfre/$USER (this machine)
 Requires Linux and Python 3.11+.
 
 ```bash
-git clone https://github.com/siglag/42space ~/42space
+git clone https://github.com/DevRoots-Studio/42space ~/42space
 ~/42space/install.sh     # builds a single-file app and a launcher; does not edit rc files
 42space migrate          # shows a diff, then adds one block to ~/.zshrc and ~/.bashrc
 ```

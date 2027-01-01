@@ -16,7 +16,7 @@ No root access is needed for anything.
 ## Install
 
 ```bash
-git clone https://github.com/siglag/42space ~/42space
+git clone https://github.com/DevRoots-Studio/42space ~/42space
 cd ~/42space
 ./install.sh
 ```
