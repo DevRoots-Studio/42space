@@ -348,6 +348,7 @@ export class Session {
       const words = split(line);
       if (!words) return this.say("could not read that: No closing quotation", "error");
       this.typed.push(line);
+      this.detail = false;
       this.run(words[0] === "42space" ? words.slice(1) : words);
     }
   }

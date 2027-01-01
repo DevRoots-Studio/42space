@@ -67,7 +67,7 @@ test("the inbox accepts, ignores and finds again what was only marked as done", 
 
 test("a typed command shows its output on any panel", (t) => {
   const session = open(t);
-  press(t, session, "t", ":");
+  press(t, session, "t", "ENTER", ":");
   session.setBuffer("42space env set GREETING='hello there'");
   press(t, session, "ENTER", "y");
   assert.equal(session.view, "output");
