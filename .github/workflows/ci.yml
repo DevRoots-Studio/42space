@@ -70,4 +70,5 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm --filter @42space/web check-types
+      - run: pnpm --filter @42space/web test
       - run: pnpm --filter @42space/web build
