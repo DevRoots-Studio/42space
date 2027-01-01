@@ -18,7 +18,9 @@ The repository is a monorepo managed with [pnpm](https://pnpm.io) workspaces:
 | Path | What lives there |
 |---|---|
 | `apps/cli/` | the `42space` app: Python 3.11+, standard library only |
-| `apps/web/` | the website: home page and documentation (TanStack Start), deployed to Vercel |
+| `apps/web/` | the website, 42space.siglag.com (TanStack Start), deployed to Vercel |
+| `apps/docs/` | the documentation, docs.42space.siglag.com (TanStack Start), deployed to Vercel |
+| `packages/ui/` | what both sites share: logo, colours, footer, addresses |
 | `.github/` | CI, the release workflow, issue and PR templates |
 
 You need Linux, git and Python 3.11+ for the CLI, plus Node 20+ and pnpm for
@@ -26,11 +28,11 @@ the workspace tasks and the docs. Use pnpm: npm and yarn installs are refused.
 
 ```bash
 git clone https://github.com/siglag/42space && cd 42space
-pnpm install        # website dependencies; the CLI has none
+pnpm install        # dependencies of the websites; the CLI has none
 pnpm test           # every app's tests
-pnpm lint           # ruff for the CLI, tsc for the website
-pnpm build          # dist/42space.pyz and the static website
-pnpm dev            # the website at http://localhost:3000, reloading on save
+pnpm lint           # ruff for the CLI, tsc for the websites
+pnpm build          # dist/42space.pyz and the static websites
+pnpm dev            # the website on port 3000 and the docs on 3001, reloading on save
 ./install.sh        # build and install your copy of 42space
 ```
 
@@ -98,11 +100,11 @@ Imports are absolute (`from space42.core.paths import Paths`). Code below the
   `feat(vscode): …`, `fix(sync): …`, `docs: …`, `test: …`, `ci: …`. The scope is
   the area of the code; the subject is imperative and lowercase.
 - Keep commits small and focused; each should pass the tests.
-- Add or update tests for every behaviour change, and docs in `apps/web/content/docs/`
+- Add or update tests for every behaviour change, and docs in `apps/docs/content/`
   for anything a user will see.
 - Add a line under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md) for
   user-facing changes.
-- CI must pass: lint, tests on Python 3.11 to 3.14, and the website build.
+- CI must pass: lint, tests on Python 3.11 to 3.14, and both website builds.
 
 ## Releasing (maintainers)
 

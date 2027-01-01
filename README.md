@@ -19,7 +19,8 @@ git-tracked description of your environment in HOME and rebuilds it in
 goinfre on whichever machine you sit at: your tools, VS Code extensions,
 projects and their secret files. No sudo, no dependencies, no slower shell.
 
-📖 **Documentation: [42space.vercel.app](https://42space.vercel.app)**
+🌐 **Website: [42space.siglag.com](https://42space.siglag.com)**, with a console you can try in the browser\
+📖 **Documentation: [docs.42space.siglag.com](https://docs.42space.siglag.com)**
 
 ```text
 HOME (follows you)                       /goinfre/$USER (this machine)
@@ -58,7 +59,7 @@ git clone https://github.com/siglag/42space ~/42space
 
 Open a terminal on a new machine and 42space restores everything in the
 background. `42space --help` lists every command, and the
-[guide](https://42space.vercel.app/docs/guide/introduction) covers each one.
+[guide](https://docs.42space.siglag.com/guide/introduction) covers each one.
 
 ## Guarantees
 
@@ -75,7 +76,7 @@ background. `42space --help` lists every command, and the
 ## Contributing
 
 This is a pnpm monorepo: the app is in [`apps/cli`](apps/cli) (Python,
-standard library only) and the website, with the documentation, in [`apps/web`](apps/web).
+standard library only) the website in [`apps/web`](apps/web) and the documentation in [`apps/docs`](apps/docs).
 
 Bug reports, ideas and pull requests are welcome. See
 [CONTRIBUTING.md](CONTRIBUTING.md) for the development setup and conventions,

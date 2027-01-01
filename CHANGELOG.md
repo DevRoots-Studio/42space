@@ -9,10 +9,11 @@ version may change behaviour; such changes are called out below.
 
 ### Changed
 
-- New website, with its own home page (a 3D cluster you can walk your setup
-  through) and a new logo. The documentation keeps its addresses and has a
-  faster search. The home page has a working copy of the console to try before
-  installing anything.
+- New website at [42space.siglag.com](https://42space.siglag.com): a 3D cluster
+  you can walk your setup through, a new logo, and a working copy of the console
+  to try before installing anything.
+- The documentation has a new design and a faster search, and moved to
+  [docs.42space.siglag.com](https://docs.42space.siglag.com). Old links redirect.
 
 ### Added
 
@@ -46,7 +47,7 @@ version may change behaviour; such changes are called out below.
   keep its output and exit code, see the status, doctor, repos, VS Code,
   journal, storage and remote panels, decide the inbox findings (apply, mark
   done, ignore), and review everything run in the session. Commands that change
-  this machine ask for `y` first. See the [console guide](https://42space.vercel.app/docs/guide/console).
+  this machine ask for `y` first. See the [console guide](https://docs.42space.siglag.com/guide/console).
 
 ### Fixed
 
@@ -86,7 +87,7 @@ version may change behaviour; such changes are called out below.
   `doctor` checks the VS Code CLI and the profiles the manifest uses.
 - Help grouped by task with examples, and suggestions for mistyped commands.
 - `review` summarises your decisions and asks again on unknown answers.
-- Documentation site at [42space.vercel.app](https://42space.vercel.app).
+- Documentation site at [docs.42space.siglag.com](https://docs.42space.siglag.com).
 
 ### Fixed
 

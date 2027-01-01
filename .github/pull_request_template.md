@@ -6,5 +6,5 @@
 
 - [ ] Tests added or updated, and `pnpm test` passes
 - [ ] `pnpm lint` passes
-- [ ] Docs in `apps/web/content/docs/` updated for user-visible changes
+- [ ] Docs in `apps/docs/content/` updated for user-visible changes
 - [ ] A line under `[Unreleased]` in `CHANGELOG.md` for user-visible changes

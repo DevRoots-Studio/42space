@@ -17,7 +17,7 @@ dependencies = []
 42space = "space42.cli:main"
 
 [project.urls]
-Documentation = "https://42space.vercel.app"
+Documentation = "https://docs.42space.siglag.com"
 Source = "https://github.com/siglag/42space"
 Issues = "https://github.com/siglag/42space/issues"
 Changelog = "https://github.com/siglag/42space/blob/main/CHANGELOG.md"
