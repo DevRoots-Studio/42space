@@ -245,7 +245,8 @@ def cmd_gc(paths: Paths, args) -> int:
                 referenced |= set(checksum.values())
             elif checksum:
                 referenced.add(checksum)
-    shared = {"npm-global", "uv-tools", "uv-python"}
+    # These folders hold packages, not versions. VS Code also keeps extensions there that nobody tracks yet.
+    shared = {"npm-global", "uv-tools", "uv-python", vscode.SPEC_NAME}
     garbage: list[Path] = []
     for tool_dir in sorted(paths.tools.iterdir()):
         if tool_dir.name in shared or not tool_dir.is_dir():

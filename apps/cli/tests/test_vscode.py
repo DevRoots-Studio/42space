@@ -123,6 +123,16 @@ class VscodeTest(Sandbox):
         self.assertTrue((self.home_dir / "humao.rest-client-0.25.1" / "package.json").exists())
         spec = manifest.read_spec_data(self.paths, "vscode-extensions")
         self.assertEqual(spec["packages"], ["esbenp.prettier-vscode", "humao.rest-client"])
+
+    def test_gc_keeps_every_extension(self) -> None:
+        self.cli("scan")
+        self.cli("review", "--yes")
+        write_extensions(self.extensions, {"golang.go": "0.50.0"})  # installed from VS Code, not tracked
+        code, out = self.cli("gc")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn("vscode-extensions", out)
+        for name in ("esbenp.prettier-vscode-12.4.0", "humao.rest-client-0.25.1", "golang.go-0.50.0"):
+            self.assertTrue((self.extensions / name / "package.json").exists(), name)
         self.assertEqual(lockfile.get(self.paths, "vscode-extensions")["humao.rest-client"], "0.25.1")
         self.assertEqual(self.log.read_text(), "")  # nothing downloaded
 
