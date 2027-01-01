@@ -177,7 +177,7 @@ class ConsoleTest(Sandbox):
         console.handle("DOWN")
         console.handle("ENTER")
         self.assertEqual(console.shown.argv, ["status"])
-        self.assertIn("42space status", self.screen(console))
+        self.assertIn("no tools managed yet", self.screen(console))
         console.handle("ESC")
         self.assertIn("42space doctor", self.screen(console))  # the list of runs is back
 
