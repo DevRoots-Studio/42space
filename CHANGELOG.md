@@ -11,7 +11,8 @@ version may change behaviour; such changes are called out below.
 
 - New website, with its own home page (a 3D cluster you can walk your setup
   through) and a new logo. The documentation keeps its addresses and has a
-  faster search.
+  faster search. The home page has a working copy of the console to try before
+  installing anything.
 
 ### Added
 

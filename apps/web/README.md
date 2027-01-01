@@ -7,6 +7,7 @@ Every page is prerendered, so the result is a folder of static files.
 pnpm install                          # once, from the repository root
 pnpm dev                              # http://localhost:3000, reloading on save
 pnpm --filter @42space/web build      # static site in apps/web/dist/client
+pnpm --filter @42space/web test       # the console on the home page
 ```
 
 | Path | What lives there |
@@ -14,6 +15,7 @@ pnpm --filter @42space/web build      # static site in apps/web/dist/client
 | `content/docs/` | the documentation, in Markdown |
 | `plugins/docs.ts` | compiles the Markdown, the sidebar and the search index during the build |
 | `src/components/home/` | the home page, one file per section, and its 3D scenes in `scene/` |
+| `src/components/home/console/` | the console you can use on the home page |
 | `src/components/docs/` | the documentation layout and search |
 | `src/styles/tokens.css` | colours, fonts and motion for both themes |
 | `public/` | the logo, icons and social card |
@@ -44,6 +46,19 @@ white are the blocks. The documentation uses the same colours and has a dark the
 
 The logo is that case, with your quota as a gauge on it. The DevRoots hexagon and links are
 in `src/components/devroots.tsx` and `src/site.ts`.
+
+## The console on the home page
+
+It is a copy of `42space tui` in the browser, with no terminal and no server behind it.
+
+- `machine.ts` pretends to be one student's account on two computers and answers each
+  command. A command it leaves out says so.
+- `session.ts` follows `apps/cli/src/space42/cli/tui.py`: the panels, the keys, the questions.
+- `console.tsx` draws it, with real buttons and a real text field.
+
+`tests/recordings/` holds what the real 42space printed on a test machine, and the tests
+check that the copy prints the same. When the output of a command changes in `apps/cli`,
+record it again, then follow the failing test. `help.json` is the output of `--help`.
 
 ## Deploying to Vercel
 
